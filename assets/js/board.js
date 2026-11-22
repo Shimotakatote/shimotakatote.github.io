@@ -70,8 +70,8 @@
      facts:[["2025 to 2026",""]], href:"#p-09"},
     {id:"10", title:"Intercom + Calendly booking app", route:"Intercom → Calendly", kind:"IT services",
      segs:[{t:"row", a:["calendly","10"], b:["intercom","10"], s:.38}],
-     text:"A booking app that connects Intercom and Calendly.",
-     facts:[["Jul 2026","went live"]], href:"#p-10"}
+     text:"Customers book a support session inside the Intercom chat, with live Calendly times. A web page covers email, where in-chat apps can't run.",
+     facts:[["38 of 39","commits"],["30 → 1","Calendly calls for a burst of loads"],["Jul 2026","went live"]], href:"work/booking-app.html"}
   ];
 
   // Two drawings of the same board. Desktop: rails run across. Phone: rails run down, cords cross sideways.
