@@ -117,8 +117,9 @@
 .pd-toast.pd-on{opacity:1;transform:none}
 
 /* controls under the panel */
-.pd-ctl{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:10px;font-family:var(--mono,ui-monospace,monospace);font-size:12px;line-height:16px;color:#5F6467}
-.pd-ctl button{font-family:inherit;font-size:12px;text-decoration:underline;text-underline-offset:3px;color:#15181A}
+.pd-ctl{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:10px;font-family:var(--sans,system-ui,sans-serif);font-size:12px;line-height:16px;color:var(--ink-3,#5F6467)}
+.pd-ctl button{font-family:inherit;font-size:12px;text-decoration:underline;text-underline-offset:3px;color:var(--ink,#15181A)}
+.pd .pd-ctl button:focus-visible{outline-color:var(--signal,#D9661F)}
 .pd-ctl .pd-ctl-b{display:flex;gap:14px}
 .pd-ctl .pd-ctl-b[hidden]{display:none}
 .pd-sr{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}

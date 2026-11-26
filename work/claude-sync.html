@@ -6,8 +6,9 @@
 <title>Settings sync for AI coding tools · Roland Huang</title>
 <meta name="description" content="A VS Code extension I built. It keeps Claude Code, an AI coding assistant, set up the same on every computer, using each person's own Google Drive.">
 <meta name="author" content="Roland Huang">
-<meta name="theme-color" content="#F1F2EE">
-<meta name="color-scheme" content="light">
+<meta name="theme-color" content="#FBFBFA" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#111113" media="(prefers-color-scheme: dark)">
+<meta name="color-scheme" content="light dark">
 <meta property="og:type" content="article">
 <meta property="og:title" content="Settings sync for AI coding tools · Roland Huang">
 <meta property="og:description" content="An extension that keeps an AI coding assistant set up the same on every computer, using each person's own Google Drive and no servers.">
@@ -17,8 +18,8 @@
 <link rel="icon" href="../favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:ital,wght@0,400..900;1,400..900&amp;family=Spline+Sans+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../assets/css/site.css">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/css/site.css?v=20261127">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -40,23 +41,20 @@
 
     <header class="wu-head grid">
       <p class="wu-back"><a href="../index.html#work">All work</a></p>
-      <p class="wu-meta"><span class="n">07</span><span class="wu-label">Personal</span> · Claude Code to Google Drive</p>
+      <p class="wu-meta"><span class="wu-label">Personal</span> · Claude Code to Google Drive</p>
       <h1 class="wu-title">Settings sync for AI coding tools</h1>
-      <p class="wu-dek">A VS Code extension that keeps Claude Code, an AI coding assistant, the same on every computer. Your past work and setup follow you, stored in your own Google Drive.</p>
+      <p class="wu-dek">A VS Code extension that keeps Claude Code, an AI coding assistant, set up the same way on every computer. Your past conversations and settings are stored in your own Google Drive.</p>
     </header>
 
     <div class="wu-body grid">
       <aside class="wu-side" aria-label="Project facts">
         <dl class="wu-facts">
-          <div><dt>Stack</dt><dd>TypeScript, VS Code Extension API, Google Drive API and OAuth (googleapis), chokidar, esbuild. Tests in Mocha with @vscode/test-electron.</dd></div>
+          <div><dt>Stack</dt><dd>TypeScript, VS Code extension, Google Drive API</dd></div>
           <div><dt>Role</dt><dd>Personal project. I designed and built it.</dd></div>
           <div><dt>Status</dt><dd>Built in April 2026.</dd></div>
           <div><dt>Numbers</dt><dd>
             <ul class="wu-nums">
               <li><b>47</b> automated tests</li>
-              <li><b>23</b> saved changes over 3 days</li>
-              <li><b>12</b> written design plans</li>
-              <li><b>~4.7k</b> lines of TypeScript and JavaScript</li>
             </ul>
           </dd></div>
         </dl>
@@ -79,19 +77,6 @@
           </ul>
           <p>There is also a file manager for the Drive folder. It can delete files in bulk, but only after three confirmations.</p>
         </section>
-
-        <div class="wu-ba">
-          <div class="wu-ba-col">
-            <h3 class="wu-ba-k">Before</h3>
-            <b class="wu-ba-big">My own database</b>
-            <p>The first version synced through a database I had to host and pay for, holding everyone's files (Firebase Firestore).</p>
-          </div>
-          <div class="wu-ba-col">
-            <h3 class="wu-ba-k">After</h3>
-            <b class="wu-ba-big">Your own Drive</b>
-            <p>Each user's files go to their own Google Drive. There is no server to run and no hosting bill.</p>
-          </div>
-        </div>
 
         <section class="wu-sec">
           <h2>How it works</h2>
@@ -117,17 +102,17 @@
 
         <section class="wu-sec">
           <h2>What changed</h2>
-          <p>Moving from my own database to each user's own Drive was the big decision. It removed the hosting cost. It also means nobody's conversations sit in a database that someone else runs.</p>
+          <p>The first version synced through a database I had to host and pay for, holding everyone's files (Firebase Firestore). I moved it to each user's own Google Drive. That removed the server and the hosting bill. It also means nobody's conversations sit in a database that someone else runs.</p>
           <p>I designed it to work for 50 or more people with no servers. That is a design goal. It has not been run at that size.</p>
-          <p>I built it in April 2026, in 23 saved changes over 3 days, with 47 automated tests. I wrote 12 design plans along the way, including the one for the move to Drive.</p>
+          <p>I built it in April 2026 and it has 47 automated tests.</p>
           <p class="wu-note">Personal project. Not affiliated with Anthropic.</p>
         </section>
       </div>
     </div>
 
     <nav class="wu-pn" aria-label="More projects">
-      <a class="wu-prev" href="automating-my-job.html"><span class="n">Previous · 06</span><span class="wu-pn-t">Automating my own admin</span></a>
-      <a class="wu-next" href="video-downloader.html"><span class="n">Next · 08</span><span class="wu-pn-t">Video downloader for Chrome</span></a>
+      <a class="wu-prev" href="team-time-report.html"><span class="n">Previous</span><span class="wu-pn-t">Team working-hours report</span></a>
+      <a class="wu-next" href="video-downloader.html"><span class="n">Next</span><span class="wu-pn-t">Video downloader for Chrome</span></a>
     </nav>
 
   </div>

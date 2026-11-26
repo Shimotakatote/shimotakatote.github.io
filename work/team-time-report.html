@@ -6,8 +6,9 @@
 <title>Team working-hours report · Roland Huang</title>
 <meta name="description" content="A report I built that shows how much real work each person did each day, worked out from support ticket activity, with double-counted and overnight time cleaned up.">
 <meta name="author" content="Roland Huang">
-<meta name="theme-color" content="#F1F2EE">
-<meta name="color-scheme" content="light">
+<meta name="theme-color" content="#FBFBFA" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#111113" media="(prefers-color-scheme: dark)">
+<meta name="color-scheme" content="light dark">
 <meta property="og:type" content="article">
 <meta property="og:title" content="Team working-hours report · Roland Huang">
 <meta property="og:description" content="How much real work each person did each day, worked out from support ticket activity.">
@@ -17,8 +18,8 @@
 <link rel="icon" href="../favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:ital,wght@0,400..900;1,400..900&amp;family=Spline+Sans+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../assets/css/site.css">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/css/site.css?v=20261127">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -40,21 +41,20 @@
 
     <header class="wu-head grid">
       <p class="wu-back"><a href="../index.html#work">All work</a></p>
-      <p class="wu-meta"><span class="n">11</span><span class="wu-label">IT services</span> · Intercom → Next.js</p>
+      <p class="wu-meta"><span class="wu-label">IT services</span> · Intercom → Next.js</p>
       <h1 class="wu-title">Team working-hours report</h1>
-      <p class="wu-dek">Intercom couldn't say how much real work each person did on a given day. This report can.</p>
+      <p class="wu-dek">A report of how much each person worked each day, which Intercom's own time tracking can't show.</p>
     </header>
 
     <div class="wu-body grid">
       <aside class="wu-side" aria-label="Project facts">
         <dl class="wu-facts">
-          <div><dt>Stack</dt><dd>Next.js, TypeScript, Prisma, Jest, Intercom API, Google Cloud Run</dd></div>
+          <div><dt>Stack</dt><dd>Next.js, TypeScript, Prisma, Intercom API, Google Cloud Run</dd></div>
           <div><dt>Role</dt><dd>I built the cleanup of overlapping, overnight and midnight time, and the filter the support team asked for.</dd></div>
           <div><dt>Status</dt><dd>Live since Jun 2026.</dd></div>
           <div><dt>Numbers</dt><dd>
             <ul class="wu-nums">
               <li><b>82/82</b> automated tests passing when it shipped</li>
-              <li><b>3</b> kinds of bad time cleaned up</li>
               <li><b>4 h</b> cap on a single session</li>
             </ul>
           </dd></div>
@@ -98,8 +98,8 @@
     </div>
 
     <nav class="wu-pn" aria-label="More projects">
-      <a class="wu-prev" href="booking-app.html"><span class="n">Previous · 10</span><span class="wu-pn-t">Booking app inside support chat</span></a>
-      <a class="wu-next" href="escalation-detector.html"><span class="n">Next · 01</span><span class="wu-pn-t">AI support alert system</span></a>
+      <a class="wu-prev" href="booking-app.html"><span class="n">Previous</span><span class="wu-pn-t">Booking app inside support chat</span></a>
+      <a class="wu-next" href="claude-sync.html"><span class="n">Next</span><span class="wu-pn-t">Settings sync for AI coding tools</span></a>
     </nav>
   </div>
 </main>

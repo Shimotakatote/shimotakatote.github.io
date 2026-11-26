@@ -6,8 +6,9 @@
 <title>Website moves and builds · Roland Huang</title>
 <meta name="description" content="How I moved WordPress websites onto new hosting, built new sites where there was nothing to move, and turned the steps into a reusable AI tool. Four websites went live.">
 <meta name="author" content="Roland Huang">
-<meta name="theme-color" content="#F1F2EE">
-<meta name="color-scheme" content="light">
+<meta name="theme-color" content="#FBFBFA" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#111113" media="(prefers-color-scheme: dark)">
+<meta name="color-scheme" content="light dark">
 <meta property="og:type" content="article">
 <meta property="og:title" content="Website moves and builds · Roland Huang">
 <meta property="og:description" content="Four websites taken live on new WordPress hosting, and a reusable AI tool for future moves.">
@@ -17,8 +18,8 @@
 <link rel="icon" href="../favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:ital,wght@0,400..900;1,400..900&amp;family=Spline+Sans+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../assets/css/site.css">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/css/site.css?v=20261127">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -40,7 +41,7 @@
 
     <header class="wu-head grid">
       <p class="wu-back"><a href="../index.html#work">All work</a></p>
-      <p class="wu-meta"><span class="n">02</span><span class="wu-label">IT services</span> · WordPress → Cloudways, Cloudflare</p>
+      <p class="wu-meta"><span class="wu-label">IT services</span> · WordPress → Cloudways, Cloudflare</p>
       <h1 class="wu-title">Website moves and builds</h1>
       <p class="wu-dek">I moved WordPress websites onto new hosting and built new sites where there was nothing to move. Four websites went live.</p>
     </header>
@@ -48,15 +49,14 @@
     <div class="wu-body grid">
       <aside class="wu-side" aria-label="Project facts">
         <dl class="wu-facts">
-          <div><dt>Stack</dt><dd>WordPress, PHP, WP-CLI, Cloudways, Cloudflare DNS, Let's Encrypt, Claude Code</dd></div>
+          <div><dt>Stack</dt><dd>WordPress, WP-CLI, Cloudways, Cloudflare DNS, Claude Code</dd></div>
           <div><dt>Role</dt><dd>Built</dd></div>
-          <div><dt>Status</dt><dd>4 websites live. 2 more reached a private test copy before the client stopped the project. 2025 to 2026.</dd></div>
+          <div><dt>Status</dt><dd>4 live. 2 stopped by the client at the test stage. 2025 to 2026.</dd></div>
           <div><dt>Numbers</dt><dd>
             <ul class="wu-nums">
               <li><b>3.9 GB</b> and 48,050 files restored by hand</li>
               <li><b>2 of 12</b> DNS records changed at one switch-over</li>
               <li><b>156</b> tests in the reusable AI tool</li>
-              <li><b>384</b> broken links fixed</li>
             </ul>
           </dd></div>
         </dl>
@@ -65,7 +65,7 @@
       <div class="wu-main">
         <section class="wu-sec">
           <h2>The problem</h2>
-          <p>We were asked to move WordPress sites onto new hosting. The requests sounded alike. The jobs were not. One was a full move off old hosting. One only needed the live site switched over. One asked for a transfer, but there was no site yet.</p>
+          <p>We were asked to move WordPress sites onto new hosting. The requests sounded alike, but the jobs were different. One was a full move off old hosting. One only needed the live site switched over. One asked for a transfer, but there was no site yet.</p>
           <p>A site move can go wrong quietly. Email stops when a DNS record (the setting that points a web address to a server) is lost. A test copy can send real emails to real people. Links break when the web address changes inside the database. I wanted a way to do this that I could repeat and check.</p>
         </section>
 
@@ -77,7 +77,7 @@
             <li><strong>Two clinic sites (2026).</strong> The main site moved from an agency's hosting to a private test copy on Cloudways. The usual restore tool was blocked, so I restored a backup of about 3.9 GB and 48,050 files by hand. I fixed 51 invalid database values and 384 broken links, and added a guard so the test copy cannot send email or form submissions. I took the group's second site, an orthopaedic one, to a private test copy too. The client stopped the project before either went live.</li>
             <li><strong>Practice runs (2026).</strong> During hosting training I did four practice moves between test servers. After that I was named one of the engineers moving sites for the company's WordPress hosting beta.</li>
           </ul>
-          <p>Then two builds, with nothing to move.</p>
+          <p>The last two were new builds, with nothing to move.</p>
           <ul>
             <li><strong>A new clinic brand (2026).</strong> Its old site-builder page had nothing to export. I rebuilt it as a one-page WordPress site from copy, colours and fonts I checked first. Then I did the DNS switch-over. Live in September 2026.</li>
             <li><strong>A new site from hand-coded HTML (2026).</strong> The request said "transfer", but there was no existing site. I built a new WordPress site with a custom theme rebuilt from the client's HTML. The enquiry form has spam protection built in. After launch I ran checks that only read, so nothing was changed. Live in November 2026.</li>
@@ -110,27 +110,27 @@
             <figcaption class="cap">Each box is one DNS record. The 2 dark ones were changed.</figcaption>
           </figure>
           <table class="tbl">
-            <caption class="visually-hidden">The website jobs, what kind of job each was, and the outcome</caption>
-            <thead><tr><th scope="col">No.</th><th scope="col">Job</th><th scope="col">Type</th><th scope="col">Outcome</th></tr></thead>
+            <caption class="visually-hidden">The website jobs</caption>
+            <thead><tr><th scope="col">Job</th><th scope="col">Type</th><th scope="col">Outcome</th></tr></thead>
             <tbody>
-              <tr><td class="n">01</td><td class="name">Company marketing site</td><td data-k="Type">Move off old cPanel hosting</td><td data-k="Outcome">Live, Apr 2025</td></tr>
-              <tr><td class="n">02</td><td class="name">Small business site</td><td data-k="Type">Customer switch-over</td><td data-k="Outcome">Live, Jul 2026</td></tr>
-              <tr><td class="n">03</td><td class="name">Clinic group, main site</td><td data-k="Type">Move to a private test copy</td><td data-k="Outcome">Client stopped the project, 2026</td></tr>
-              <tr><td class="n">04</td><td class="name">Clinic group, orthopaedic site</td><td data-k="Type">Move to a private test copy</td><td data-k="Outcome">Client stopped the project, 2026</td></tr>
-              <tr><td class="n">05</td><td class="name">Clinic group, new brand</td><td data-k="Type">Rebuild and DNS switch-over</td><td data-k="Outcome">Live, Sep 2026</td></tr>
-              <tr><td class="n">06</td><td class="name">New site from hand-coded HTML</td><td data-k="Type">New build, custom theme</td><td data-k="Outcome">Live, Nov 2026</td></tr>
-              <tr><td class="n">07</td><td class="name">Reusable AI tool for future moves</td><td data-k="Type">Tooling, 156 tests</td><td data-k="Outcome">Built</td></tr>
+              <tr><td class="name">Company marketing site</td><td data-k="Type">Move off old cPanel hosting</td><td data-k="Outcome">Live, Apr 2025</td></tr>
+              <tr><td class="name">Small business site</td><td data-k="Type">Customer switch-over</td><td data-k="Outcome">Live, Jul 2026</td></tr>
+              <tr><td class="name">Clinic group, main site</td><td data-k="Type">Move to a private test copy</td><td data-k="Outcome">Client stopped the project, 2026</td></tr>
+              <tr><td class="name">Clinic group, orthopaedic site</td><td data-k="Type">Move to a private test copy</td><td data-k="Outcome">Client stopped the project, 2026</td></tr>
+              <tr><td class="name">Clinic group, new brand</td><td data-k="Type">Rebuild and DNS switch-over</td><td data-k="Outcome">Live, Sep 2026</td></tr>
+              <tr><td class="name">New site from hand-coded HTML</td><td data-k="Type">New build, custom theme</td><td data-k="Outcome">Live, Nov 2026</td></tr>
+              <tr><td class="name">Reusable AI tool for future moves</td><td data-k="Type">Tooling, 156 tests</td><td data-k="Outcome">Built</td></tr>
             </tbody>
           </table>
           <p>Four websites went live: two moves and two new builds. Two more reached a private test copy before the client stopped the project.</p>
-          <p>The habit I would keep is changing as little as possible at the moment of switch-over. Most of the risk in a move is in the records you did not mean to touch. On the new clinic brand site I saved the records first, changed two, and checked the rest afterwards without editing anything.</p>
+          <p>At switch-over I change as little as possible. The risk is in records I did not mean to touch, so I save them first and check them afterwards.</p>
         </section>
       </div>
     </div>
 
     <nav class="wu-pn" aria-label="More projects">
-      <a class="wu-prev" href="escalation-detector.html"><span class="n">Previous · 01</span><span class="wu-pn-t">AI support alert system</span></a>
-      <a class="wu-next" href="chrome-side-panel.html"><span class="n">Next · 03</span><span class="wu-pn-t">Staff Chrome extension</span></a>
+      <a class="wu-prev" href="chrome-side-panel.html"><span class="n">Previous</span><span class="wu-pn-t">Staff Chrome extension</span></a>
+      <a class="wu-next" href="intercom-integrations.html"><span class="n">Next</span><span class="wu-pn-t">Support inbox add-ons</span></a>
     </nav>
 
   </div>

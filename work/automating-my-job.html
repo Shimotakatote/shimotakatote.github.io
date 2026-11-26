@@ -6,8 +6,9 @@
 <title>Automating my own admin · Roland Huang</title>
 <meta name="description" content="Five small automations that do the routine parts of my week: a morning task check, a wrap-up, a daily time log, a Friday status post and a quarterly goal update. They logged 6,133 minutes of work on their own.">
 <meta name="author" content="Roland Huang">
-<meta name="theme-color" content="#F1F2EE">
-<meta name="color-scheme" content="light">
+<meta name="theme-color" content="#FBFBFA" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#111113" media="(prefers-color-scheme: dark)">
+<meta name="color-scheme" content="light dark">
 <meta property="og:type" content="article">
 <meta property="og:title" content="Automating my own admin · Roland Huang">
 <meta property="og:description" content="Five small automations, three safety rules, and 6,133 minutes of work logged without typing it in.">
@@ -17,8 +18,8 @@
 <link rel="icon" href="../favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:ital,wght@0,400..900;1,400..900&amp;family=Spline+Sans+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../assets/css/site.css">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/css/site.css?v=20261127">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -40,7 +41,7 @@
 
     <header class="wu-head grid">
       <p class="wu-back"><a href="../index.html#work">All work</a></p>
-      <p class="wu-meta"><span class="n">06</span><span class="wu-label">IT services</span> · Claude Code → Asana</p>
+      <p class="wu-meta"><span class="wu-label">IT services</span> · Claude Code → Asana</p>
       <h1 class="wu-title">Automating my own admin</h1>
       <p class="wu-dek">Small automations that do the routine parts of my week, so I can spend the time on the actual work.</p>
     </header>
@@ -55,9 +56,6 @@
             <ul class="wu-nums">
               <li><b>6,133</b> minutes logged automatically</li>
               <li><b>77</b> time entries, 2 Oct to 13 Nov 2026</li>
-              <li><b>5</b> automations</li>
-              <li><b>~838</b> lines of code</li>
-              <li><b>6</b> scheduled tasks</li>
             </ul>
           </dd></div>
         </dl>
@@ -67,21 +65,21 @@
         <section class="wu-sec">
           <h2>The problem</h2>
           <p>A lot of my week was admin. Every morning I checked my task board, my email and the support inbox to work out what needed me. At the end of a task I wrote a handoff note and moved the card. At the end of the day I logged my time by hand. On Fridays I wrote a status update. Every quarter I counted my finished tasks for a goal.</p>
-          <p>None of it was hard. All of it was repeated, and all of it pulled from tools I already used. Most of these started the same way: I did the task by hand once, then wrote the steps down so Claude Code, an AI assistant, could do it next time.</p>
+          <p>None of it was hard, but it repeated every day and used tools I already had open. Most of these started the same way: I did the task by hand once, then wrote the steps down so Claude Code, an AI assistant, could do it next time.</p>
         </section>
 
         <section class="wu-sec">
           <h2>What I built</h2>
           <p>Five automations. Each one is a written set of steps plus small Python scripts that Claude Code follows.</p>
           <table class="tbl">
-            <caption class="visually-hidden">The five automations, when each one ran and what it was allowed to write</caption>
-            <thead><tr><th scope="col">No.</th><th scope="col">Automation</th><th scope="col">When</th><th scope="col">What it may write</th></tr></thead>
+            <caption class="visually-hidden">The five automations</caption>
+            <thead><tr><th scope="col">Automation</th><th scope="col">When</th><th scope="col">What it may write</th></tr></thead>
             <tbody>
-              <tr><td class="n">01</td><td class="name">Morning task check</td><td data-k="When">Each morning, when I ask</td><td data-k="May write">Nothing. Drafts only.</td></tr>
-              <tr><td class="n">02</td><td class="name">Task wrap-up</td><td data-k="When">When I park a task</td><td data-k="May write">Each write, after I confirm it</td></tr>
-              <tr><td class="n">03</td><td class="name">Daily time log</td><td data-k="When">Weekdays, about 6:30pm</td><td data-k="May write">Asana time entries, clear matches only</td></tr>
-              <tr><td class="n">04</td><td class="name">Friday status</td><td data-k="When">Fridays</td><td data-k="May write">One status update</td></tr>
-              <tr><td class="n">05</td><td class="name">Quarterly goal update</td><td data-k="When">On a schedule</td><td data-k="May write">One goal value</td></tr>
+              <tr><td class="name">Morning task check</td><td data-k="When">Each morning, when I ask</td><td data-k="May write">Nothing. Drafts only.</td></tr>
+              <tr><td class="name">Task wrap-up</td><td data-k="When">When I park a task</td><td data-k="May write">Each write, after I confirm it</td></tr>
+              <tr><td class="name">Daily time log</td><td data-k="When">Weekdays, about 6:30pm</td><td data-k="May write">Asana time entries, clear matches only</td></tr>
+              <tr><td class="name">Friday status</td><td data-k="When">Fridays</td><td data-k="May write">One status update</td></tr>
+              <tr><td class="name">Quarterly goal update</td><td data-k="When">On a schedule</td><td data-k="May write">One goal value</td></tr>
             </tbody>
           </table>
           <p><strong>Morning task check.</strong> It pulls my open tasks from Asana, with every comment posted since the last workday. Then it checks Gmail and the support inbox for anything tied to those tasks. I get one short report, sorted into: do now, nudge someone, ready to close, in the wrong stage, waiting, and anything new.</p>
@@ -113,30 +111,17 @@
           <p>The scripts use only what Python already includes, so there is nothing to install.</p>
         </section>
 
-        <div class="wu-ba">
-          <div class="wu-ba-col">
-            <h3 class="wu-ba-k">Before</h3>
-            <p>Timesheets, morning checks, card moves, status reports and goal counts, all by hand.</p>
-          </div>
-          <div class="wu-ba-col">
-            <h3 class="wu-ba-k">After</h3>
-            <b class="wu-ba-big">6,133 min</b>
-            <p>logged automatically, in 77 entries.</p>
-          </div>
-        </div>
-
         <section class="wu-sec">
           <h2>What changed</h2>
           <p>Between 2 October and 13 November 2026, the time log and the wrap-up posted 6,133 minutes to Asana in 77 entries. That is about 102 hours I did not have to type in or remember.</p>
-          <p>The bigger change was the morning. Instead of checking Asana, Gmail and the support inbox one by one, I read one report and started on the first item.</p>
-          <p class="wu-note">5 automations, about 838 lines of code, 6 scheduled tasks.</p>
+          <p>I also stopped checking Asana, Gmail and the support inbox one by one. I read one report and start on the first item.</p>
         </section>
       </div>
     </div>
 
     <nav class="wu-pn" aria-label="More projects">
-      <a class="wu-prev" href="email-routing.html"><span class="n">Previous · 05</span><span class="wu-pn-t">Support email clean-up</span></a>
-      <a class="wu-next" href="claude-sync.html"><span class="n">Next · 07</span><span class="wu-pn-t">Settings sync for AI coding tools</span></a>
+      <a class="wu-prev" href="email-routing.html"><span class="n">Previous</span><span class="wu-pn-t">Support email clean-up</span></a>
+      <a class="wu-next" href="booking-app.html"><span class="n">Next</span><span class="wu-pn-t">Booking app inside support chat</span></a>
     </nav>
 
   </div>

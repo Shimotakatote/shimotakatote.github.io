@@ -6,19 +6,20 @@
 <title>Video downloader for Chrome · Roland Huang</title>
 <meta name="description" content="A Chrome extension I built. It saves streaming video as normal MP4 files, using video-processing code I wrote myself.">
 <meta name="author" content="Roland Huang">
-<meta name="theme-color" content="#F1F2EE">
-<meta name="color-scheme" content="light">
+<meta name="theme-color" content="#FBFBFA" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#111113" media="(prefers-color-scheme: dark)">
+<meta name="color-scheme" content="light dark">
 <meta property="og:type" content="article">
 <meta property="og:title" content="Video downloader for Chrome · Roland Huang">
-<meta property="og:description" content="A Chrome extension that turns streaming video into one MP4 file you can skip around in. About 5,600 lines of JavaScript.">
+<meta property="og:description" content="A Chrome extension that turns streaming video into one MP4 file you can skip around in.">
 <meta property="og:site_name" content="Roland Huang">
 <meta property="og:locale" content="en_US">
 <meta name="twitter:card" content="summary">
 <link rel="icon" href="../favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:ital,wght@0,400..900;1,400..900&amp;family=Spline+Sans+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../assets/css/site.css">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/css/site.css?v=20261127">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -40,7 +41,7 @@
 
     <header class="wu-head grid">
       <p class="wu-back"><a href="../index.html#work">All work</a></p>
-      <p class="wu-meta"><span class="n">08</span><span class="wu-label">Personal</span> · Chrome</p>
+      <p class="wu-meta"><span class="wu-label">Personal</span> · Chrome</p>
       <h1 class="wu-title">Video downloader for Chrome</h1>
       <p class="wu-dek">A Chrome extension that saves streaming video as a normal MP4 file. It uses video-processing code I wrote, so it needs no other software.</p>
     </header>
@@ -48,14 +49,13 @@
     <div class="wu-body grid">
       <aside class="wu-side" aria-label="Project facts">
         <dl class="wu-facts">
-          <div><dt>Stack</dt><dd>JavaScript. Chrome Manifest V3: service worker, offscreen document, IndexedDB, declarativeNetRequest. Node test harness and Playwright.</dd></div>
+          <div><dt>Stack</dt><dd>JavaScript, Chrome extension (Manifest V3)</dd></div>
           <div><dt>Role</dt><dd>Personal project. I designed and built it.</dd></div>
           <div><dt>Status</dt><dd>Built on 14 October 2026.</dd></div>
           <div><dt>Numbers</dt><dd>
             <ul class="wu-nums">
-              <li><b>~5.6k</b> lines of JavaScript</li>
-              <li><b>1</b> working session with Claude Code to build it</li>
-              <li><b>4</b> video formats (HLS, DASH, MP4, WebM)</li>
+              <li>Works with HLS, DASH, MP4 and WebM video</li>
+              <li>Saves one normal MP4 file you can skip around in</li>
             </ul>
           </dd></div>
         </dl>
@@ -84,19 +84,6 @@
           <p>It detects copy-protected (DRM) video and will not download it. It also refuses to run on major streaming sites. Both are on purpose. It is meant for video you have the right to save.</p>
         </section>
 
-        <div class="wu-ba">
-          <div class="wu-ba-col">
-            <h3 class="wu-ba-k">Before</h3>
-            <b class="wu-ba-big">Playlist + pieces</b>
-            <p>A playlist and a pile of short pieces, with sound and picture often apart.</p>
-          </div>
-          <div class="wu-ba-col">
-            <h3 class="wu-ba-k">After</h3>
-            <b class="wu-ba-big">1 MP4</b>
-            <p>One file that plays and skips around, built inside the browser.</p>
-          </div>
-        </div>
-
         <section class="wu-sec">
           <h2>How it works</h2>
           <ol class="wu-steps">
@@ -110,16 +97,16 @@
 
         <section class="wu-sec">
           <h2>What changed</h2>
-          <p>The result is a normal MP4 you can skip around in, with no extra install and no command line. The video-processing code is my own JavaScript.</p>
-          <p>I built it in one working session with Claude Code on 14 October 2026. The extension comes to about 5,600 lines of JavaScript. I tested it with a set of automated tests and with a tool that drives a real browser.</p>
+          <p>Instead of a playlist and many short pieces, it saves one normal MP4 file you can skip around in, with no extra install and no command line. The video-processing code is my own JavaScript.</p>
+          <p>I built it with Claude Code on 14 October 2026. I tested it with a set of automated tests and with a tool that drives a real browser.</p>
           <p>The video-processing code is the core of it. HLS and DASH store the same sound and picture in very different ways. Getting the timing to line up across pieces, mid-stream changes and separate audio is what lets the file skip around properly.</p>
         </section>
       </div>
     </div>
 
     <nav class="wu-pn" aria-label="More projects">
-      <a class="wu-prev" href="claude-sync.html"><span class="n">Previous · 07</span><span class="wu-pn-t">Settings sync for AI coding tools</span></a>
-      <a class="wu-next" href="booking-app.html"><span class="n">Next · 10</span><span class="wu-pn-t">Booking app inside support chat</span></a>
+      <a class="wu-prev" href="claude-sync.html"><span class="n">Previous</span><span class="wu-pn-t">Settings sync for AI coding tools</span></a>
+      <a class="wu-next" href="escalation-detector.html"><span class="n">Next</span><span class="wu-pn-t">AI support alert system</span></a>
     </nav>
 
   </div>

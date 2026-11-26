@@ -6,8 +6,9 @@
 <title>Staff Chrome extension · Roland Huang</title>
 <meta name="description" content="A Chrome extension for support staff that puts their calendar, customer lookup, tasks with a timer, and support tickets in one panel. Plus a link that starts and stops the task timer while I work in Claude Code.">
 <meta name="author" content="Roland Huang">
-<meta name="theme-color" content="#F1F2EE">
-<meta name="color-scheme" content="light">
+<meta name="theme-color" content="#FBFBFA" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#111113" media="(prefers-color-scheme: dark)">
+<meta name="color-scheme" content="light dark">
 <meta property="og:type" content="article">
 <meta property="og:title" content="Staff Chrome extension · Roland Huang">
 <meta property="og:description" content="One Chrome panel with a calendar, customer lookup, tasks with a timer, and support tickets. Used by all staff.">
@@ -17,9 +18,9 @@
 <link rel="icon" href="../favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:ital,wght@0,400..900;1,400..900&amp;family=Spline+Sans+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../assets/css/site.css">
-<link rel="stylesheet" href="../assets/demo/panel-demo.css">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/css/site.css?v=20261127">
+<link rel="stylesheet" href="../assets/demo/panel-demo.css?v=20261127">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -41,7 +42,7 @@
 
     <header class="wu-head grid">
       <p class="wu-back"><a href="../index.html#work">All work</a></p>
-      <p class="wu-meta"><span class="n">03</span><span class="wu-label">IT services</span> · Chrome → Intercom, Asana, Claude Code</p>
+      <p class="wu-meta"><span class="wu-label">IT services</span> · Chrome → Intercom, Asana, Claude Code</p>
       <h1 class="wu-title">Staff Chrome extension</h1>
       <p class="wu-dek">A calendar, customer lookup, a task with a start/stop timer, and support tickets, in one panel next to whatever page you are on.</p>
     </header>
@@ -49,14 +50,13 @@
     <div class="wu-body grid">
       <aside class="wu-side" aria-label="Project facts">
         <dl class="wu-facts">
-          <div><dt>Stack</dt><dd>JavaScript (Chrome side panel), Python backend on Google Cloud Run, GitHub Actions, Playwright. The timer link uses only the Python standard library.</dd></div>
+          <div><dt>Stack</dt><dd>JavaScript (Chrome side panel), Python, Google Cloud Run, GitHub Actions, Playwright</dd></div>
           <div><dt>Role</dt><dd>Built.</dd></div>
           <div><dt>Status</dt><dd>Used by all staff. The task card reached everyone on 15 Oct 2026.</dd></div>
           <div><dt>Numbers</dt><dd>
             <ul class="wu-nums">
               <li><b>55</b> releases in about a month</li>
               <li><b>218/218</b> automated tests passing</li>
-              <li><b>5</b> Claude Code triggers behind the auto-timer</li>
             </ul>
           </dd></div>
         </dl>
@@ -75,7 +75,7 @@
 
         <section class="wu-sec">
           <h2>What I built</h2>
-          <p>I built a Chrome extension that opens as a panel beside any page. It has a Python backend on Google Cloud Run. I shipped 55 releases in about a month. The panel holds:</p>
+          <p>I built a Chrome extension that opens as a panel beside any page. It has a Python backend on Google Cloud Run. The panel holds:</p>
           <ul>
             <li>A calendar timeline that flashes red 2 minutes before a meeting.</li>
             <li>"Time today", with a green, amber or red nudge.</li>
@@ -83,7 +83,7 @@
             <li>A task card with play and stop buttons that run Asana's own timer.</li>
             <li>Support tickets and customer cards, a box to ask Google's Gemini AI a question, and a day grid of the schedule.</li>
           </ul>
-          <p>I also set up signed automatic releases, a private test copy of the backend, and automated tests that click through the whole panel. I redesigned it to be calmer too, with light, dark and automatic themes.</p>
+          <p>I also set up signed automatic releases, a private test copy of the backend, and automated tests that click through the whole panel. I redesigned it with light, dark and automatic themes.</p>
         </section>
 
         <figure class="wu-fig">
@@ -137,7 +137,7 @@
 
         <section class="wu-sec">
           <h2>What changed</h2>
-          <p>The panel shipped fast. I put out 55 releases between 12 October and 13 November 2026. The timer work was in the last 17 of them.</p>
+          <p>I put out 55 releases between 12 October and 13 November 2026. The timer work was in the last 17 of them.</p>
           <div class="ruler sp-ruler" role="img" aria-label="Releases from v0.3.1 to v0.3.56">
             <svg viewBox="0 0 300 70" id="ruler" aria-hidden="true"></svg>
           </div>
@@ -158,8 +158,8 @@
     </div>
 
     <nav class="wu-pn" aria-label="More projects">
-      <a class="wu-prev" href="website-migrations.html"><span class="n">Previous · 02</span><span class="wu-pn-t">Website moves and builds</span></a>
-      <a class="wu-next" href="intercom-integrations.html"><span class="n">Next · 04</span><span class="wu-pn-t">Support inbox add-ons</span></a>
+      <a class="wu-prev" href="escalation-detector.html"><span class="n">Previous</span><span class="wu-pn-t">AI support alert system</span></a>
+      <a class="wu-next" href="website-migrations.html"><span class="n">Next</span><span class="wu-pn-t">Website moves and builds</span></a>
     </nav>
 
   </div>
@@ -172,7 +172,7 @@
   </div>
 </footer>
 
-<script src="../assets/js/board.js"></script>
-<script src="../assets/demo/panel-demo.js"></script>
+<script src="../assets/js/ruler.js?v=20261127"></script>
+<script src="../assets/demo/panel-demo.js?v=20261127"></script>
 </body>
 </html>

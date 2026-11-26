@@ -6,8 +6,9 @@
 <title>Booking app inside support chat · Roland Huang</title>
 <meta name="description" content="A booking app I built so customers can book a support session without leaving the chat. A web page does the same job from email.">
 <meta name="author" content="Roland Huang">
-<meta name="theme-color" content="#F1F2EE">
-<meta name="color-scheme" content="light">
+<meta name="theme-color" content="#FBFBFA" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#111113" media="(prefers-color-scheme: dark)">
+<meta name="color-scheme" content="light dark">
 <meta property="og:type" content="article">
 <meta property="og:title" content="Booking app inside support chat · Roland Huang">
 <meta property="og:description" content="Customers book a support session inside the chat, with a web page for email.">
@@ -17,8 +18,8 @@
 <link rel="icon" href="../favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:ital,wght@0,400..900;1,400..900&amp;family=Spline+Sans+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../assets/css/site.css">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/css/site.css?v=20261127">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -40,7 +41,7 @@
 
     <header class="wu-head grid">
       <p class="wu-back"><a href="../index.html#work">All work</a></p>
-      <p class="wu-meta"><span class="n">10</span><span class="wu-label">IT services</span> · Intercom → Calendly</p>
+      <p class="wu-meta"><span class="wu-label">IT services</span> · Intercom → Calendly</p>
       <h1 class="wu-title">Booking app inside support chat</h1>
       <p class="wu-dek">Customers pick a time and book a support session without leaving the chat.</p>
     </header>
@@ -48,7 +49,7 @@
     <div class="wu-body grid">
       <aside class="wu-side" aria-label="Project facts">
         <dl class="wu-facts">
-          <div><dt>Stack</dt><dd>Node.js, Express, Intercom Canvas Kit, Intercom workflows and AI assistant, Calendly API, Google Cloud Run, Cloudflare</dd></div>
+          <div><dt>Stack</dt><dd>Node.js, Intercom, Calendly, Google Cloud Run</dd></div>
           <div><dt>Role</dt><dd>Built it on my own. I also wrote the design notes, the run guide and a guide to the support reply templates.</dd></div>
           <div><dt>Status</dt><dd>Live since Jul 2026.</dd></div>
           <div><dt>Numbers</dt><dd>
@@ -74,7 +75,7 @@
             <li><strong>Booking inside the chat.</strong> An app inside the Intercom chat that walks the customer through category, type of session, time and a short form. The times are live from Calendly, and the booking is made in Calendly.</li>
             <li><strong>A booking page for email.</strong> The same steps on a web page, with links that open straight to a category. Email reply templates and an email workflow point to it.</li>
             <li><strong>A hand-off from the AI assistant.</strong> The support AI assistant shares the booking link when a customer asks to book.</li>
-            <li><strong>Safeguards.</strong> Limits on how often it can be called (60 reads and 5 bookings a minute), the customer's own time zone, and a clear message when someone else takes the slot first.</li>
+            <li><strong>Safeguards.</strong> Limits on how often each visitor can ask for times or make bookings, the customer's own time zone, and a clear message when someone else takes the slot first.</li>
             <li><strong>Docs.</strong> Design notes, a run guide and a guide to the support reply templates, so the team can run it without me.</li>
           </ul>
         </section>
@@ -90,22 +91,22 @@
         </section>
 
         <section class="wu-sec">
-          <h2>A problem that only showed up under heavy use</h2>
-          <p>In testing, about half of the page loads showed "No available times" even when times were free. The code wasn't wrong. Calendly sends back an empty list, as if all was well, when it gets a burst of calls from one address. A campaign email that sends lots of people to the page at once would cause exactly that.</p>
-          <p>The fix was to call Calendly less, not harder:</p>
+          <h2>A problem under heavy use</h2>
+          <p>In testing, about half of the page loads showed "No available times" even when times were free. The cause was Calendly, which sends back an empty list, as if all was well, when it gets a burst of calls from one address. A campaign email that sends lots of people to the page at once would cause exactly that.</p>
+          <p>The fix was to call Calendly less often:</p>
           <ul>
-            <li>Times are remembered for 45 seconds, and loads that arrive at the same moment share one call. 30 page loads at once now make 1 call to Calendly.</li>
-            <li>If Calendly sends back an empty list, the app shows the last good list of times, kept for up to 10 minutes, so an empty answer never reaches a customer.</li>
+            <li>Times are remembered for a short time, and loads that arrive at the same moment share one call. 30 page loads at once now make 1 call to Calendly.</li>
+            <li>If Calendly sends back an empty list, the app shows the last good list of times, so an empty answer does not reach a customer.</li>
           </ul>
           <p>I checked it on my own computer with 30 loads at once, then gently on the live app.</p>
         </section>
 
         <section class="wu-sec">
-          <h2>Proving it before customers saw it</h2>
+          <h2>How I tested it</h2>
           <ul>
-            <li><strong>A real booking, end to end.</strong> I booked a test session through the page and then cancelled it. Earlier failures turned out to be a test host whose calendar wasn't connected in Calendly, not the code.</li>
+            <li><strong>A real booking, end to end.</strong> I booked a test session through the page and then cancelled it. Earlier failures came from a test host whose calendar wasn't connected in Calendly.</li>
             <li><strong>The chat path, without the chat.</strong> Draft workflows in Intercom don't run the app in preview. So I replayed the exact requests Intercom sends, one step at a time, and got a confirmed booking.</li>
-            <li><strong>The live website.</strong> Then I tried the real chat on the company website. The AI assistant was sending booking requests to a person instead, so customers couldn't reach the app yet. I flagged it before go-live, not after.</li>
+            <li><strong>The live website.</strong> Then I tried the real chat on the company website. The AI assistant was sending booking requests to a person instead, so customers couldn't reach the app yet. I flagged it before go-live.</li>
           </ul>
         </section>
 
@@ -118,8 +119,8 @@
     </div>
 
     <nav class="wu-pn" aria-label="More projects">
-      <a class="wu-prev" href="video-downloader.html"><span class="n">Previous · 08</span><span class="wu-pn-t">Video downloader for Chrome</span></a>
-      <a class="wu-next" href="team-time-report.html"><span class="n">Next · 11</span><span class="wu-pn-t">Team working-hours report</span></a>
+      <a class="wu-prev" href="automating-my-job.html"><span class="n">Previous</span><span class="wu-pn-t">Automating my own admin</span></a>
+      <a class="wu-next" href="team-time-report.html"><span class="n">Next</span><span class="wu-pn-t">Team working-hours report</span></a>
     </nav>
   </div>
 </main>

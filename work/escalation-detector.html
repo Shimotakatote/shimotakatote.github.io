@@ -6,8 +6,9 @@
 <title>AI support alert system · Roland Huang</title>
 <meta name="description" content="An AI system I built that reads support chats and alerts the right team to cancellations, refunds, complaints and legal threats. It started as a Zapier automation and became a tested cloud app.">
 <meta name="author" content="Roland Huang">
-<meta name="theme-color" content="#F1F2EE">
-<meta name="color-scheme" content="light">
+<meta name="theme-color" content="#FBFBFA" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#111113" media="(prefers-color-scheme: dark)">
+<meta name="color-scheme" content="light dark">
 <meta property="og:type" content="article">
 <meta property="og:title" content="AI support alert system · Roland Huang">
 <meta property="og:description" content="An AI system that reads support chats, sorts urgent ones into six kinds and alerts the team.">
@@ -17,8 +18,8 @@
 <link rel="icon" href="../favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:ital,wght@0,400..900;1,400..900&amp;family=Spline+Sans+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../assets/css/site.css">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/css/site.css?v=20261127">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -40,7 +41,7 @@
 
     <header class="wu-head grid">
       <p class="wu-back"><a href="../index.html#work">All work</a></p>
-      <p class="wu-meta"><span class="n">01</span><span class="wu-label">IT services</span> · Intercom → Asana, Google Chat</p>
+      <p class="wu-meta"><span class="wu-label">IT services</span> · Intercom → Asana, Google Chat</p>
       <h1 class="wu-title">AI support alert system</h1>
       <p class="wu-dek">It reads incoming support chats and alerts the team when a customer wants to cancel, get a refund, complain or take legal action. It sorts these into six kinds: cancellation, refund, downgrade, complaint, legal threat and other.</p>
     </header>
@@ -48,15 +49,13 @@
     <div class="wu-body grid">
       <aside class="wu-side" aria-label="Project facts">
         <dl class="wu-facts">
-          <div><dt>Stack</dt><dd>Python, Google Cloud Run, Firestore, Pub/Sub, Vertex AI (Gemini), pytest. First built in Zapier in Oct 2025.</dd></div>
+          <div><dt>Stack</dt><dd>Python, Google Cloud Run, Firestore, Vertex AI (Gemini), pytest. First built in Zapier in Oct 2025.</dd></div>
           <div><dt>Role</dt><dd>Built</dd></div>
           <div><dt>Status</dt><dd>Live since 25 Jun 2026</dd></div>
           <div><dt>Numbers</dt><dd>
             <ul class="wu-nums">
               <li><b>988</b> automated tests</li>
-              <li><b>~62</b> AI checks a week</li>
               <li><b>~$2</b> a month in AI costs</li>
-              <li><b>10/10</b> false alarms dropped after rewriting the AI's instructions, in testing</li>
               <li><b>29 of 32</b> correct in the latest test (about 91%)</li>
             </ul>
           </dd></div>
@@ -72,7 +71,7 @@
         <section class="wu-sec">
           <h2>The first version</h2>
           <p>I built the first version in Zapier in October 2025, as two Zapier automations. Each new chat and each customer reply was sent to an AI model to read. A saved record stopped the same chat from alerting twice. An escalation created an Asana task and posted a card to Google Chat.</p>
-          <p>The instructions I gave the AI were the hard part. I wrote them as a set of named rules: 16 for what is not an escalation and 7 for what is. Every change got a version number, so I could tell which rule caused which result.</p>
+          <p>The instructions I gave the AI were the hard part. I wrote them as a set of named rules, some for what is not an escalation and some for what is. Every change got a version number, so I could tell which rule caused which result.</p>
         </section>
 
         <figure class="wu-fig wu-fig-narrow">
@@ -107,23 +106,7 @@
 
         <section class="wu-sec">
           <h2>What changed</h2>
-          <p>The clearest single result was one rewrite of the AI's instructions, measured on the test set.</p>
-        </section>
-
-        <div class="wu-ba">
-          <div class="wu-ba-col">
-            <h3 class="wu-ba-k">Before the rewrite</h3>
-            <b class="wu-ba-big">7/10</b>
-            <p>false alarms dropped in testing. 9 of 12 real escalations kept.</p>
-          </div>
-          <div class="wu-ba-col">
-            <h3 class="wu-ba-k">After the rewrite</h3>
-            <b class="wu-ba-big">10/10</b>
-            <p>false alarms dropped in testing. 10 of 12 real escalations kept.</p>
-          </div>
-        </div>
-
-        <section class="wu-sec">
+          <p>On my test set, the rewritten instructions caught 10 of 10 false alarms instead of 7, and kept 10 of 12 real escalations instead of 9.</p>
           <p>The automated tests grew from about 200 in June and July 2026 to 988. The system makes about 62 AI checks a week and costs about $2 a month. In the latest test run it got 29 of 32 cases right, about 91%.</p>
           <p>The bigger change is how it gets improved. Each version of the instructions has a score, and a new one goes live only after it passes the checks.</p>
           <p class="wu-note">Test figures come from runs on real past chats with known answers, not from live traffic.</p>
@@ -132,8 +115,8 @@
     </div>
 
     <nav class="wu-pn" aria-label="More projects">
-      <a class="wu-prev" href="team-time-report.html"><span class="n">Previous · 11</span><span class="wu-pn-t">Team working-hours report</span></a>
-      <a class="wu-next" href="website-migrations.html"><span class="n">Next · 02</span><span class="wu-pn-t">Website moves and builds</span></a>
+      <a class="wu-prev" href="video-downloader.html"><span class="n">Previous</span><span class="wu-pn-t">Video downloader for Chrome</span></a>
+      <a class="wu-next" href="chrome-side-panel.html"><span class="n">Next</span><span class="wu-pn-t">Staff Chrome extension</span></a>
     </nav>
 
   </div>
