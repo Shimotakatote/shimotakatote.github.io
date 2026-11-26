@@ -56,6 +56,7 @@
   .cv-list li{position:relative;padding-left:20px;margin:0 0 6px}
   .cv-list li::before{content:"";position:absolute;left:3px;top:.55em;width:5px;height:5px;border:1px solid var(--ink);border-radius:50%}
   .cv b{font-weight:650}
+  .cv-list .k{color:var(--ink-2)}
 
   .cv-proj{margin:0 0 8px;max-width:72ch}
   .cv-proj .k{color:var(--ink-2)}
@@ -81,7 +82,7 @@
     /* Print uses a calmer reading face, in solid black, so small text stays easy on the eyes. */
     .cv,.cv *{font-family:"Source Sans 3","Segoe UI","Helvetica Neue",Arial,sans-serif !important;color:#000 !important;letter-spacing:0 !important}
     .cv-when{font-variant-numeric:tabular-nums}
-    .cv-links .k,.cv-role span,.cv-intro,.cv-job h3 span,.cv-proj .k{color:#333 !important}
+    .cv-links .k,.cv-role span,.cv-intro,.cv-job h3 span,.cv-proj .k,.cv-list .k{color:#333 !important}
     .top,footer,.cv-tools{display:none !important}
     body{font-size:10pt;line-height:1.32}
     .cv{padding:0}
@@ -95,6 +96,10 @@
     .cv .cv-links{grid-column:8 / span 5 !important;grid-row:1 / span 2;align-self:end;font-size:8.6pt}
     .cv-links li{grid-template-columns:48pt minmax(0,1fr);padding:0}
     .cv-sec{border-top:.75pt solid #000;padding:3pt 0 4pt;break-inside:avoid}
+    /* Experience is longer than a page, so it may break, but never inside a bullet or under a job title. */
+    .cv-sec.cv-long{break-inside:auto}
+    .cv-list li,.cv-proj{break-inside:avoid}
+    .cv-job-h,.cv-intro{break-after:avoid}
     .cv .cv-sec > h2{grid-column:1 / span 2 !important;font-size:9.6pt}
     .cv .cv-body{grid-column:3 / span 10 !important}
     .cv-body > p,.cv-intro,.cv-list,.cv-proj{max-width:none}
@@ -149,11 +154,11 @@
     <section class="cv-sec grid" aria-labelledby="h-summary">
       <h2 id="h-summary">Summary</h2>
       <div class="cv-body">
-        <p class="cv-sum">I build the tools and automations that let a small support team stop copying data between systems. I work in Python and JavaScript on Google Cloud, and I test AI features with evals before they go live.</p>
+        <p class="cv-sum">I build AI tools, web apps, browser extensions, websites and automations that take repetitive work off people's plates, from idea to production, using Claude Code to build and test them fast.</p>
       </div>
     </section>
 
-    <section class="cv-sec grid" aria-labelledby="h-exp">
+    <section class="cv-sec cv-long grid" aria-labelledby="h-exp">
       <h2 id="h-exp">Experience</h2>
       <div class="cv-body">
         <article class="cv-job">
@@ -161,15 +166,15 @@
             <h3>Automation &amp; Workflow Engineer <span>· IT services company (remote)</span></h3>
             <p class="cv-when">Jul 2024 to Nov 2026 · 2 yrs 4 mos</p>
           </div>
-          <p class="cv-intro">I started with Zapier and Apps Script automations for the company and its clients, like an AI document filing pipeline I took over and rebuilt. By the end I was building production cloud services.</p>
           <ul class="cv-list">
-            <li>Rebuilt an AI escalation detector from two Zaps (Oct 2025) into a Python service on Google Cloud Run. It checks incoming support conversations, sorts escalations into six kinds and flags them to Asana and Google Chat. Live since Jun 2026, with <b>988</b> tests and model costs of a few dollars a month.</li>
-            <li>Ran the detector in shadow mode before go-live and tested each prompt change from v19 on with an eval harness. Prompt v19 dropped <b>10 of 10</b> false positives in eval.<span class="cv-web"> It makes about <b>62</b> AI verdicts a week.</span></li>
-            <li>Did WordPress migrations and a production cutover on Cloudways with colleagues, and built two new sites, one with a custom PHP theme. At one cutover I changed only <b>2 of 12</b> DNS records. Wrote a team migration skill with <b>156</b> tests (PR still open).</li>
-            <li>Took over the staff Chrome side panel<span class="cv-web"> (calendar, customer lookup, Asana timer, Intercom tickets)</span>. Releases went from v0.3.1 to v0.3.56 while I owned it, with <b>218/218</b> end-to-end tests. Rolled out to all staff.</li>
-            <li>Built Intercom sidebars for WHMCS billing and Asana, plus a service that adds each contact's email domain. Removed tab-switching for a <b>10-person</b> support team, at close to no cost on Cloud Run.</li>
-            <li>Cleaned up email routing by testing rules against real traffic first, and rejected one that would have spam-tagged <b>51</b> real emails. Emails reaching people fell from <b>99 to 37</b> in the sample.<span class="cv-web"> <b>14/14</b> alerts routed right after go-live.</span></li>
-            <li>Automated my own admin with Claude Code skills (sprint check, wrap-up, time log, status post). They logged <b>6,133</b> minutes to Asana in <b>77</b> entries, Oct to Nov 2026.</li>
+            <li>Built an AI system that watches incoming support chats and alerts the right team to cancellations, refunds, complaints and legal threats, for about $2 a month. Prototyped it in Zapier, then rebuilt it as a tested cloud app, checking each version against real past cases (latest: 91% correct). <span class="k">(Python, Google Cloud Run, Gemini, Firestore)</span></li>
+            <li>Built the Chrome extension all staff use for their calendar, customer lookup, tickets and time tracking (55 releases in a month), plus a connector that logs time spent coding with Claude Code, an AI assistant, to the right task on its own. <span class="k">(JavaScript, Python, Playwright)</span></li>
+            <li>Built two add-ons for the support inbox that show each customer's billing, invoices and projects beside the chat, plus a service that tags each contact with their company, ending tab-switching for a 10-person team. <span class="k">(Node.js, Intercom, WHMCS and Asana APIs, Google Cloud Run)</span></li>
+            <li>Took 4 business websites live on new WordPress hosting with a step-by-step switch-over plan, from a move off old hosting to a new site built from a client's hand-coded HTML, then built a reusable AI tool to run future moves. <span class="k">(WordPress, PHP, Cloudways, Cloudflare, Claude Code)</span></li>
+            <li>Automated my own admin with Claude Code skills that run my morning task review, wrap-ups, status reports and timesheets, logging 100+ hours of time entries in 6 weeks. <span class="k">(Claude Code, Python, Asana API)</span></li>
+            <li>Tested new email routing rules on 4 days of real email before going live, cutting automated emails that reach staff from 99 to 37 and catching a rule that would have sent 51 real emails to spam. <span class="k">(Intercom, Python)</span></li>
+            <li>Ran two billing-platform upgrades, moved the customer billing portal to a new web address, and moved the first 4 company phone numbers to a new cloud phone system. <span class="k">(WHMCS, Intercom, Twilio)</span></li>
+            <li>Also built a booking app inside the support chat, a team working-hours report, and a weekly feed of 500+ help articles for the company's AI support agent. <span class="k">(Node.js, Next.js, Intercom)</span></li>
           </ul>
         </article>
         <article class="cv-job">
@@ -178,8 +183,7 @@
             <p class="cv-when">Oct to Dec 2025</p>
           </div>
           <ul class="cv-list">
-            <li>Synced website form leads into Xero, so the 3-person team did no manual data entry.</li>
-            <li>Built a lead conversion and lead quality dashboard for the founder.</li>
+            <li>Connected the website's lead form to Xero, so the 3-person team stopped typing leads in by hand, and built the founder a dashboard of lead quality and conversions. <span class="k">(Xero, web forms)</span></li>
           </ul>
         </article>
       </div>
@@ -188,24 +192,24 @@
     <section class="cv-sec grid" aria-labelledby="h-proj">
       <h2 id="h-proj">Selected projects</h2>
       <div class="cv-body">
-        <p class="cv-proj"><b>AI Customer Inquiry Router</b> <span class="k">· Make, OpenAI, Slack, Gmail, Google Sheets.</span> Sorts incoming emails by intent with a confidence score and routes each to the right team channel.<span class="cv-web"> Returns and bulk quotes log to a sheet.</span></p>
-        <p class="cv-proj"><b>Slack Task Creator</b> <span class="k">· n8n, Gemini, Slack API, Asana API.</span> Turns a plain-English Slack message into an Asana task with the right fields filled in. Self-hosted, so it costs nothing to run.</p>
-        <p class="cv-proj"><b>UniTrack</b> <span class="k">· Python, FastAPI, SQLAlchemy, PostgreSQL, JavaScript.</span> Order management for a uniform retailer: intake, barcode and QR code SKUs, an embroidery queue, fittings<span class="cv-web">, stock alerts</span> and a live dashboard.</p>
-        <p class="cv-proj"><b>claude-sync</b> <span class="k">· VS Code extension, TypeScript.</span> Syncs Claude Code sessions, skills and settings across devices through each user's own Google Drive. v2.5.4, 47 tests.</p>
-        <p class="cv-proj"><b>Video Downloader v2</b> <span class="k">· Chrome extension, JavaScript.</span> Saves HLS and DASH streams as real MP4s with its own demuxer and muxer. About 5.6k lines of code.</p>
+        <p class="cv-proj"><b>Order system for a uniform shop.</b> A full-stack web app that tracks orders from intake to embroidery and fitting, with barcode stock labels. <span class="k">(Python, FastAPI, PostgreSQL, JavaScript)</span></p>
+        <p class="cv-proj"><b>Settings sync for AI coding tools.</b> A VS Code extension that keeps a team's Claude Code setup the same on every computer. <a href="https://shimotakatote.github.io/work/claude-sync.html">See how it works</a>. <span class="k">(TypeScript, Google Drive API)</span></p>
+        <p class="cv-proj"><b>Video downloader for Chrome.</b> Saves streaming video as normal MP4 files, using a video engine I wrote from scratch. <a href="https://shimotakatote.github.io/work/video-downloader.html">See how it works</a>. <span class="k">(JavaScript)</span></p>
+        <p class="cv-proj cv-web"><b>AI email sorter.</b> Reads incoming emails, works out what each one is about and sends it to the right team channel. <span class="k">(Make, OpenAI, Slack, Gmail, Google Sheets)</span></p>
+        <p class="cv-proj cv-web"><b>Slack-to-Asana task bot.</b> Turns a plain-English Slack message into a filled-in Asana task, self-hosted at no cost. <span class="k">(n8n, Gemini, Slack and Asana APIs)</span></p>
       </div>
     </section>
 
     <section class="cv-sec grid" aria-labelledby="h-skills">
       <h2 id="h-skills">Skills</h2>
       <div class="cv-body cv-skills">
-        <p><b>Languages.</b> Python, JavaScript/Node, TypeScript, PHP, Apps Script.</p>
-        <p><b>Google Cloud.</b> Cloud Run, Firestore, Vertex AI, Pub/Sub, Docker.</p>
-        <p><b>Automation.</b> Zapier, Make, n8n, REST APIs and webhooks.</p>
-        <p><b>Extensions.</b> Chrome MV3 and VS Code.</p>
-        <p><b>Systems.</b> Intercom, Asana, WHMCS, Stripe, Google Workspace.</p>
-        <p><b>Web hosting.</b> WordPress, PHP, WP-CLI, Cloudways, Cloudflare (DNS, Access, Pages).</p>
-        <p><b>AI.</b> LLM evals and prompt design. Claude Code skills, hooks, MCP.</p>
+        <p><b>Languages.</b> Python, JavaScript, TypeScript, PHP.</p>
+        <p><b>Full stack.</b> Node.js, FastAPI, React, Next.js, PostgreSQL.</p>
+        <p><b>AI.</b> Claude Code, Codex, Gemini, OpenAI, evals.</p>
+        <p><b>Cloud.</b> Google Cloud, Firestore, Docker, CI/CD.</p>
+        <p><b>Websites.</b> WordPress, Cloudways, Cloudflare.</p>
+        <p><b>Automation.</b> Zapier, Make, n8n, APIs, webhooks.</p>
+        <p><b>Tools.</b> Intercom, Asana, Stripe, Xero, WHMCS.</p>
         <p><b>Testing.</b> Playwright, pytest, Jest.</p>
       </div>
     </section>
