@@ -19,6 +19,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:ital,wght@0,400..900;1,400..900&amp;family=Spline+Sans+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/css/site.css">
+<link rel="stylesheet" href="assets/demo/panel-demo.css">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -119,13 +120,15 @@
       </article>
 
       <article class="work grid" id="w-03">
-        <figure class="sketch">
-          <div class="panel" aria-hidden="true">
+        <figure class="sketch pd-wrap">
+          <div class="mat pd-mat"><div data-panel-demo data-height="470" data-caption="A working demo with made-up data. Hover to pause, or click a button to try it.">
+          <div class="panel" role="img" aria-label="Sketch of the extension: calendar, customer lookup, a task timer and support tickets">
             <div>Calendar</div>
             <div>Customer lookup</div>
             <div>Asana card<span class="timer"><svg width="44" height="20" viewBox="0 0 44 20"><rect x=".5" y=".5" width="19" height="19" fill="none" stroke="#15181A"/><path d="M7 5.5v9l7-4.5z" fill="#15181A"/><rect x="24.5" y=".5" width="19" height="19" fill="none" stroke="#15181A"/><rect x="30" y="6" width="8" height="8" fill="#15181A"/></svg></span></div>
             <div>Intercom tickets</div>
           </div>
+          </div></div>
           <figcaption class="cap">The four parts of the extension, sketched.</figcaption>
         </figure>
         <div class="txt">
@@ -298,5 +301,6 @@
 </footer>
 
 <script src="assets/js/board.js"></script>
+<script src="assets/demo/panel-demo.js"></script>
 </body>
 </html>
