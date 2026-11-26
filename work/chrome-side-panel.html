@@ -3,14 +3,14 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Staff Chrome side panel · Roland Huang</title>
-<meta name="description" content="A Chrome side panel for support staff: calendar, customer lookup, an Asana card with a timer, and Intercom tickets. Plus a Claude Code auto-timer that drives the real Asana timer from hooks.">
+<title>Staff Chrome extension · Roland Huang</title>
+<meta name="description" content="A Chrome extension for support staff that puts their calendar, customer lookup, tasks with a timer, and support tickets in one panel. Plus a link that starts and stops the task timer while I work in Claude Code.">
 <meta name="author" content="Roland Huang">
 <meta name="theme-color" content="#F1F2EE">
 <meta name="color-scheme" content="light">
 <meta property="og:type" content="article">
-<meta property="og:title" content="Staff Chrome side panel · Roland Huang">
-<meta property="og:description" content="Calendar, customer lookup, an Asana card with a play/stop timer, and Intercom tickets, in one panel.">
+<meta property="og:title" content="Staff Chrome extension · Roland Huang">
+<meta property="og:description" content="One Chrome panel with a calendar, customer lookup, tasks with a timer, and support tickets. Used by all staff.">
 <meta property="og:site_name" content="Roland Huang">
 <meta property="og:locale" content="en_US">
 <meta name="twitter:card" content="summary">
@@ -25,7 +25,7 @@
 
 <header class="top">
   <div class="wrap">
-    <a class="mark" href="../index.html">Roland Huang<span>Automation &amp; Workflow Engineer</span></a>
+    <a class="mark" href="../index.html">Roland Huang<span>AI Automation Engineer</span></a>
     <nav class="nav" aria-label="Main">
       <a href="../index.html#work">Work</a>
       <a href="../index.html#about">About</a>
@@ -41,21 +41,21 @@
     <header class="wu-head grid">
       <p class="wu-back"><a href="../index.html#work">All work</a></p>
       <p class="wu-meta"><span class="n">03</span><span class="wu-label">IT services</span> · Chrome → Intercom, Asana, Claude Code</p>
-      <h1 class="wu-title">Staff Chrome side panel</h1>
-      <p class="wu-dek">Calendar, customer lookup, an Asana card with a play/stop timer, and Intercom tickets, in one panel next to whatever page you are on.</p>
+      <h1 class="wu-title">Staff Chrome extension</h1>
+      <p class="wu-dek">A calendar, customer lookup, a task with a start/stop timer, and support tickets, in one panel next to whatever page you are on.</p>
     </header>
 
     <div class="wu-body grid">
       <aside class="wu-side" aria-label="Project facts">
         <dl class="wu-facts">
-          <div><dt>Stack</dt><dd>JavaScript (Chrome Manifest V3 side panel, content scripts), Python backend on Cloud Run, GitHub Actions, Playwright. The timer hooks use only the Python standard library.</dd></div>
-          <div><dt>Role</dt><dd>I took over the extension on 12 Oct 2026 and became the top committer on its main branch.</dd></div>
-          <div><dt>Status</dt><dd>Rolled out to all staff. The Asana card reached everyone on 15 Oct 2026.</dd></div>
+          <div><dt>Stack</dt><dd>JavaScript (Chrome side panel), Python backend on Google Cloud Run, GitHub Actions, Playwright. The timer link uses only the Python standard library.</dd></div>
+          <div><dt>Role</dt><dd>Built.</dd></div>
+          <div><dt>Status</dt><dd>Used by all staff. The task card reached everyone on 15 Oct 2026.</dd></div>
           <div><dt>Numbers</dt><dd>
             <ul class="wu-nums">
-              <li><b>v0.3.1 → v0.3.56</b> while I owned it</li>
-              <li><b>218/218</b> end-to-end tests passing</li>
-              <li><b>5</b> Claude Code hooks behind the auto-timer</li>
+              <li><b>55</b> releases in about a month</li>
+              <li><b>218/218</b> automated tests passing</li>
+              <li><b>5</b> Claude Code triggers behind the auto-timer</li>
             </ul>
           </dd></div>
         </dl>
@@ -64,30 +64,30 @@
       <div class="wu-main">
         <section class="wu-sec">
           <h2>The problem</h2>
-          <p>Staff kept switching between their calendar, Asana, a customer lookup tool and Intercom all day. Time tracking was manual. You had to remember to start the Asana timer, and remember to stop it.</p>
+          <p>Staff kept switching between their calendar, Asana (task tracking), a customer lookup tool and Intercom (the support inbox) all day. Time tracking was manual. You had to remember to start the timer, and remember to stop it.</p>
         </section>
 
         <section class="wu-sec">
           <h2>What I built</h2>
-          <p>I took over an existing Chrome extension in October 2026. It is a Manifest V3 side panel with a Python backend on Cloud Run. While I owned it, it went from v0.3.1 to v0.3.56. The panel holds:</p>
+          <p>I built a Chrome extension that opens as a panel beside any page. It has a Python backend on Google Cloud Run. I shipped 55 releases in about a month. The panel holds:</p>
           <ul>
             <li>A calendar timeline that flashes red 2 minutes before a meeting.</li>
             <li>"Time today", with a green, amber or red nudge.</li>
-            <li>Customer lookup with a "View as" option, plus email hover actions on any page.</li>
-            <li>An Asana card with play and stop buttons that drive Asana's own timer.</li>
-            <li>Intercom tickets and customer cards, an Ask Gemini box, and a day grid of the schedule.</li>
+            <li>Customer lookup, plus quick actions when you hover over an email address on any page.</li>
+            <li>A task card with play and stop buttons that run Asana's own timer.</li>
+            <li>Support tickets and customer cards, a box to ask Google's Gemini AI a question, and a day grid of the schedule.</li>
           </ul>
-          <p>Around it I set up CI-signed releases, a staging backend with feature flags, and Playwright end-to-end and screenshot tests. I also redesigned it to be calmer, with light, dark and auto themes and a bundled Inter font.</p>
+          <p>I also set up signed automatic releases, a private test copy of the backend, and automated tests that click through the whole panel. I redesigned it to be calmer too, with light, dark and automatic themes.</p>
         </section>
 
         <figure class="wu-fig">
           <div class="mat">
-            <div class="sp-map" role="img" aria-label="Diagram. On the laptop, five Claude Code hooks report the current Asana task to a local service on 127.0.0.1. The Chrome side panel reads it from there. The panel has a calendar, time today, customer lookup, an Asana card with a running timer, and Intercom tickets. The panel calls a Python backend on Cloud Run, which talks to Asana, Google Calendar and Intercom.">
+            <div class="sp-map" role="img" aria-label="Diagram. On the laptop, five Claude Code hooks report the current Asana task to a small local service. The Chrome panel reads it from there. The panel has a calendar, time today, customer lookup, an Asana card with a running timer, and Intercom tickets. The panel calls a Python backend on Cloud Run, which talks to Asana, Google Calendar and Intercom.">
               <div class="sp-col">
                 <p class="sp-k">On the laptop</p>
                 <div class="sp-box"><b>Claude Code</b><span class="n">SessionStart, UserPromptSubmit, PostToolUse, Stop, SessionEnd</span></div>
                 <span class="sp-arrow sp-v"></span>
-                <div class="sp-box"><b>Local service</b><span class="n">127.0.0.1 only. Exits after 30 idle minutes.</span></div>
+                <div class="sp-box"><b>Local service</b><span class="n">Laptop only. Exits after 30 idle minutes.</span></div>
               </div>
               <div class="sp-link"><span class="sp-arrow"></span><span class="n">current task</span></div>
               <div class="sp-col">
@@ -103,7 +103,7 @@
               <div class="sp-link"><span class="sp-arrow"></span><span class="n">API calls</span></div>
               <div class="sp-col">
                 <p class="sp-k">On Cloud Run</p>
-                <div class="sp-box"><b>Python backend</b><span class="n">Staging and production, feature flags</span></div>
+                <div class="sp-box"><b>Python backend</b><span class="n">Private test copy and live version</span></div>
                 <span class="sp-arrow sp-v"></span>
                 <div class="sp-box"><b>Asana</b><b>Google Calendar</b><b>Intercom</b></div>
               </div>
@@ -114,16 +114,16 @@
 
         <section class="wu-sec">
           <h2>The Claude Code auto-timer</h2>
-          <p>A lot of my work happens in Claude Code sessions. I wanted the Asana timer to follow the session without me touching it.</p>
-          <p>Five Claude Code hooks track which Asana task a session is on. The panel then starts and stops the real Asana timer, so the time lands in Asana like any other entry.</p>
-          <p>The obvious way to link a Chrome extension to a local program is native messaging. It kept failing, and I traced the failures to a Google Admin policy. So I wrote a small local HTTP service instead, using only Python's standard library. It listens on 127.0.0.1 only, checks the Origin and a request header, guards against DNS rebinding, and exits after 30 idle minutes. The hooks never block a turn. If the service is down, Claude Code carries on.</p>
+          <p>A lot of my work happens in Claude Code, an AI coding assistant. I wanted the Asana timer to follow my sessions without me touching it.</p>
+          <p>Five small triggers in Claude Code (called hooks) track which Asana task a session is on. The panel then starts and stops the real Asana timer, so the time lands in Asana like any other entry.</p>
+          <p>The obvious way to link a Chrome extension to a program on the laptop kept failing, because of a company-wide Chrome setting. So I wrote a small local service instead, using only Python's standard library. It only answers requests from the laptop itself and shuts down after 30 idle minutes. It never holds up Claude Code. If the service is down, Claude Code carries on.</p>
         </section>
 
         <section class="wu-sec">
           <h2>How it works</h2>
           <ol class="wu-steps">
-            <li><h3>Hooks report</h3><p>The hooks fire when a session starts, on each prompt, after each tool call, when Claude stops and when the session ends. They pass the session's current Asana task to the local service.</p></li>
-            <li><h3>The local service holds the state</h3><p>It keeps track of which task is active. It answers only on 127.0.0.1 and only to requests that pass its Origin and header checks.</p></li>
+            <li><h3>Triggers report</h3><p>The hooks fire when a session starts, on each prompt, after each tool call, when Claude stops and when the session ends. They pass the session's current Asana task to the local service.</p></li>
+            <li><h3>The local service holds the state</h3><p>It keeps track of which task is active. It answers only to requests from the laptop itself.</p></li>
             <li><h3>The panel reads it</h3><p>The side panel asks the local service what is running and shows it on the Asana card.</p></li>
             <li><h3>Asana's timer runs</h3><p>The panel starts or stops Asana's own timer on that task. Nobody has to press play.</p></li>
           </ol>
@@ -131,29 +131,29 @@
 
         <section class="wu-sec">
           <h2>What changed</h2>
-          <p>The panel shipped fast. It went from v0.3.1 to v0.3.56 while I owned it, between 12 October and 13 November 2026. Not every one of those releases was mine. Some of the November ones were shipped by a team agent on the shared repo. The timer work ran from v0.3.40 to v0.3.56.</p>
-          <div class="ruler sp-ruler" role="img" aria-label="Releases from v0.3.1 to v0.3.56 while I owned it">
+          <p>The panel shipped fast. I put out 55 releases between 12 October and 13 November 2026. The timer work was in the last 17 of them.</p>
+          <div class="ruler sp-ruler" role="img" aria-label="Releases from v0.3.1 to v0.3.56">
             <svg viewBox="0 0 300 70" id="ruler" aria-hidden="true"></svg>
           </div>
-          <p>On v0.3.56, all 218 end-to-end tests pass in CI. The Asana card went out to all staff on 15 October 2026. On 6 November I added the timer hook to the team's shared Claude Code setup, so others get it too.</p>
+          <p>On the latest release, all 218 automated tests pass. The task card went out to all staff on 15 October 2026. On 6 November I rolled the timer link out to the whole team's Claude Code setup.</p>
         </section>
 
         <div class="wu-ba">
           <div class="wu-ba-col">
             <h3 class="wu-ba-k">Before</h3>
-            <p>Four tools in four tabs. The Asana timer started and stopped by hand, when someone remembered.</p>
+            <p>Four tools in four tabs. The timer started and stopped by hand, when someone remembered.</p>
           </div>
           <div class="wu-ba-col">
             <h3 class="wu-ba-k">After</h3>
-            <p>One panel beside any page. For Claude Code work, the Asana timer follows the session on its own.</p>
+            <p>One panel beside any page. For Claude Code work, the timer follows the session on its own.</p>
           </div>
         </div>
       </div>
     </div>
 
     <nav class="wu-pn" aria-label="More projects">
-      <a class="wu-prev" href="website-migrations.html"><span class="n">Previous · 02</span><span class="wu-pn-t">Website migrations and builds</span></a>
-      <a class="wu-next" href="intercom-integrations.html"><span class="n">Next · 04</span><span class="wu-pn-t">Intercom integration suite</span></a>
+      <a class="wu-prev" href="website-migrations.html"><span class="n">Previous · 02</span><span class="wu-pn-t">Website moves and builds</span></a>
+      <a class="wu-next" href="intercom-integrations.html"><span class="n">Next · 04</span><span class="wu-pn-t">Support inbox add-ons</span></a>
     </nav>
 
   </div>

@@ -150,6 +150,7 @@ p{text-wrap:pretty}
   font-size:var(--fs-h1);line-height:1.02;font-weight:560;letter-spacing:-.022em;
 }
 .intro h1 i{font-weight:520}
+.intro .role{grid-column:1 / -1;margin:10px 0 0;font-size:var(--fs-l);line-height:1.3;color:var(--ink-2)}
 
 /* switchboard */
 .switch{border-top:1px solid var(--ink);padding-top:12px;align-items:start}

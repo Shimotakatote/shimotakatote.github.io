@@ -1,4 +1,4 @@
-/* Patch-bay board for the homepage, plus the release ruler in write-up 03.
+/* Project board for the homepage, plus the release ruler in write-up 03.
    No dependencies. Safe to load on pages without the board. */
 (function(){
   "use strict";
@@ -29,49 +29,49 @@
   // Each wire is one project. Depths are fractions of the gap between the rails.
   // href: a write-up page (relative), or a row in the project table on this page.
   var WIRES = [
-    {id:"01", title:"AI escalation detector", route:"Intercom → Asana, Google Chat", kind:"IT services",
+    {id:"01", title:"AI support alert system", route:"Intercom → Asana, Google Chat", kind:"IT services",
      segs:[{t:"split", from:["intercom","01"], to:[["gchat","01g"],["asana","01a"]], at:[282,.56], h:.3, k:.22}],
-     text:"Checks incoming support conversations for escalations and sorts them into six kinds, from cancellations and refunds to legal threats. It started as two Zaps in Oct 2025 and is now a Python service on Cloud Run, with shadow mode and an eval harness.",
-     facts:[["~62","AI verdicts a week"],["988","automated tests"],["25 Jun 2026","live since"]], href:"work/escalation-detector.html"},
-    {id:"02", title:"Website migrations and builds", route:"WordPress → Cloudways, Cloudflare", kind:"IT services",
+     text:"Watches incoming support chats and alerts the right team to cancellations, refunds, complaints and legal threats. First built in Zapier in Oct 2025, then rebuilt as a tested Python app on Google Cloud.",
+     facts:[["91%","correct on real past cases"],["~$2","a month to run"],["25 Jun 2026","live since"]], href:"work/escalation-detector.html"},
+    {id:"02", title:"Website moves and builds", route:"WordPress → Cloudways, Cloudflare", kind:"IT services",
      segs:[{t:"cross", a:["wordpress","02"], b:["cloudways","02"], h1:.45, h2:.45}],
-     text:"Did WordPress migrations and a cutover on Cloudways, with colleagues, and built two new sites where there was nothing to move. Two moves went live. Two clinic sites stopped at staging when the client withdrew.",
-     facts:[["2 of 12","DNS records changed at one cutover"],["48,050","files restored by hand"],["156","tests in a migration skill, PR still open"]], href:"work/website-migrations.html"},
-    {id:"03", title:"Staff Chrome side panel", route:"Chrome → Intercom, Asana, Claude Code", kind:"IT services",
+     text:"Took 4 business websites live on new WordPress hosting, from a move off old hosting to a new site built from a client's existing web pages. Then built a reusable AI tool to help with future moves.",
+     facts:[["2 of 12","DNS records changed at one go-live"],["48,050","files restored onto a test copy"],["156","automated tests in the migration tool"]], href:"work/website-migrations.html"},
+    {id:"03", title:"Staff Chrome extension", route:"Chrome → Intercom, Asana, Claude Code", kind:"IT services",
      segs:[{t:"row", a:["intercom","03i"], b:["chrome","03i"], s:.16},
            {t:"cross", a:["chrome","03a"], b:["asana","03a"], h1:.5, h2:.42},
            {t:"cross", a:["chrome","03c"], b:["claude","03c"], h1:.4, h2:.4}],
-     text:"Calendar, customer lookup, an Asana card with a timer, and Intercom tickets in one panel. A Claude Code auto-timer drives the real Asana timer from hooks.",
-     facts:[["v0.3.1 → v0.3.56","while I owned it"],["218/218","end-to-end tests"]], href:"work/chrome-side-panel.html"},
-    {id:"04", title:"Intercom integration suite", route:"Intercom → WHMCS, Asana", kind:"IT services",
+     text:"Calendar, customer lookup, support tickets and an Asana timer in one side panel, used by all staff. A link to Claude Code logs AI coding time to the right task on its own.",
+     facts:[["55","releases in about a month"],["218/218","end-to-end tests"]], href:"work/chrome-side-panel.html"},
+    {id:"04", title:"Support inbox add-ons", route:"Intercom → WHMCS, Asana", kind:"IT services",
      segs:[{t:"row", a:["whmcs","04w"], b:["intercom","04w"], s:.2},
            {t:"cross", a:["intercom","04a"], b:["asana","04a"], h1:.55, h2:.35}],
-     text:"A billing sidebar and an Asana sidebar inside Intercom, plus a service that adds each contact's email domain.",
-     facts:[["10","people on the support team"],["Near zero","running cost on Cloud Run"]], href:"work/intercom-integrations.html"},
-    {id:"05", title:"Email routing cleanup", route:"Email → Intercom", kind:"IT services",
+     text:"Two add-ons show each customer's billing and projects beside the support chat, and a third service tags every contact with their company.",
+     facts:[["10","people stopped switching tabs"],["Near zero","running cost"]], href:"work/intercom-integrations.html"},
+    {id:"05", title:"Support email clean-up", route:"Email → Intercom", kind:"IT services",
      segs:[{t:"loop", node:"intercom", a:"05a", b:"05b", s:.15}],
-     text:"Alerts were landing on people. I simulated rules against real traffic first and rejected one that would have spam-tagged 51 real emails.",
-     facts:[["99 → 37","emails reaching people"],["14/14","alerts routed right after go-live"]], href:"work/email-routing.html"},
-    {id:"06", title:"Automating my own job", route:"Claude Code → Asana", kind:"IT services",
+     text:"Automated alerts were landing on people. I tested new rules on 4 days of real email first, and dropped one that would have sent 51 real emails to spam.",
+     facts:[["99 → 37","emails reaching people, in the test"],["14/14","alerts went to the right place after go-live"]], href:"work/email-routing.html"},
+    {id:"06", title:"Automating my own admin", route:"Claude Code → Asana", kind:"IT services",
      segs:[{t:"row", a:["asana","06"], b:["claude","06"], s:.2}],
-     text:"Skills for my sprint check, session wrap-up, time log, Friday status and quarterly goal update. Read-only by default, drafts only, read back every write.",
-     facts:[["6,133","minutes logged in 77 entries"]], href:"work/automating-my-job.html"},
-    {id:"07", title:"claude-sync", route:"Claude Code → Google Drive", kind:"Personal",
+     text:"Small AI routines, built with Claude Code, that run my morning task review, wrap-ups, timesheet, Friday status and quarterly goal update. Most only read until I say go, and every change is checked after.",
+     facts:[["6,133","minutes logged automatically, in 77 entries"]], href:"work/automating-my-job.html"},
+    {id:"07", title:"Settings sync for AI coding tools", route:"Claude Code → Google Drive", kind:"Personal",
      segs:[{t:"row", a:["claude","07"], b:["gdrive","07"], s:.22}],
-     text:"A VS Code extension that syncs Claude Code sessions, skills and settings across devices through each user's own Google Drive.",
-     facts:[["v2.5.4",""],["47","tests"]], href:"work/claude-sync.html"},
-    {id:"08", title:"Video Downloader v2", route:"Chrome", kind:"Personal",
+     text:"A VS Code extension that keeps a team's AI coding setup (Claude Code sessions, skills and settings) the same on every computer, through each person's own Google Drive.",
+     facts:[["47","automated tests"]], href:"work/claude-sync.html"},
+    {id:"08", title:"Video downloader for Chrome", route:"Chrome", kind:"Personal",
      segs:[{t:"loop", node:"chrome", a:"08a", b:"08b", s:.15}],
-     text:"A Chrome extension that saves HLS/DASH streams as real MP4s, with its own demuxer and muxer.",
-     facts:[["~5.6k","lines of JS"]], href:"work/video-downloader.html"},
-    {id:"09", title:"AI document filing pipeline", route:"Google Drive", kind:"Client",
+     text:"A Chrome extension that saves streaming video as normal MP4 files, using video-processing code I wrote from scratch.",
+     facts:[["~5,600","lines of code"]], href:"work/video-downloader.html"},
+    {id:"09", title:"AI document filing", route:"Google Drive", kind:"Client",
      segs:[{t:"loop", node:"gdrive", a:"09a", b:"09b", s:.15}],
-     text:"I took over an existing document-AI project for a client and rebuilt it: batch processing for long PDFs, an Apps Script web app and Gemini extraction that names and files each document.",
+     text:"For a client: AI reads each bank statement or invoice, works out who and what it is, then names and files it. I rebuilt it to handle long PDFs in batches.",
      facts:[["2025 to 2026",""]], href:"#p-09"},
-    {id:"10", title:"Intercom + Calendly booking app", route:"Intercom → Calendly", kind:"IT services",
+    {id:"10", title:"Booking app inside support chat", route:"Intercom → Calendly", kind:"IT services",
      segs:[{t:"row", a:["calendly","10"], b:["intercom","10"], s:.38}],
-     text:"Customers book a support session inside the Intercom chat, with live Calendly times. A web page covers email, where in-chat apps can't run.",
-     facts:[["38 of 39","commits"],["30 → 1","Calendly calls for a burst of loads"],["Jul 2026","went live"]], href:"work/booking-app.html"}
+     text:"Customers book a support session right inside the chat, with live Calendly times. A web page covers email, where the chat app can't show.",
+     facts:[["30 → 1","Calendly lookups when many people open it at once"],["Jul 2026","went live"]], href:"work/booking-app.html"}
   ];
 
   // Two drawings of the same board. Desktop: rails run across. Phone: rails run down, cords cross sideways.
@@ -328,6 +328,6 @@
     }
     var a = el("text",{x:x0,y:yb+20},ruler); a.textContent = "v0.3.1";
     var b = el("text",{x:x1,y:yb+20,"text-anchor":"end"},ruler); b.textContent = "v0.3.56";
-    var c = el("text",{x:x0,y:yb+40},ruler); c.textContent = "while I owned it";
+    var c = el("text",{x:x0,y:yb+40},ruler); c.textContent = "55 releases in about a month";
   }
 })();

@@ -3,14 +3,14 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Roland Huang · Automation &amp; Workflow Engineer</title>
-<meta name="description" content="Roland Huang, automation and workflow engineer. I build the tools and automations that let a small support team stop copying data between systems.">
+<title>Roland Huang · AI Automation Engineer</title>
+<meta name="description" content="Roland Huang, AI automation engineer in the Philippines. Projects, write-ups and resume.">
 <meta name="author" content="Roland Huang">
 <meta name="theme-color" content="#F1F2EE">
 <meta name="color-scheme" content="light">
 <meta property="og:type" content="website">
-<meta property="og:title" content="Roland Huang · Automation &amp; Workflow Engineer">
-<meta property="og:description" content="If someone does it by hand every day, I try to make it just run. Projects, write-ups and resume.">
+<meta property="og:title" content="Roland Huang · AI Automation Engineer">
+<meta property="og:description" content="AI automation engineer. Projects, write-ups and resume.">
 <meta property="og:site_name" content="Roland Huang">
 <meta property="og:locale" content="en_US">
 <meta name="twitter:card" content="summary">
@@ -25,7 +25,7 @@
 
 <header class="top">
   <div class="wrap">
-    <a class="mark" href="index.html">Roland Huang<span>Automation &amp; Workflow Engineer</span></a>
+    <a class="mark" href="index.html">Roland Huang<span>AI Automation Engineer</span></a>
     <nav class="nav" aria-label="Main">
       <a href="#work">Work</a>
       <a href="#about">About</a>
@@ -39,15 +39,16 @@
   <div class="wrap">
 
     <section class="intro grid">
-      <h1>If someone does it by hand every day, I&nbsp;try to make it <i>just&nbsp;run.</i></h1>
+      <h1>Roland Huang</h1>
+      <p class="role">AI Automation Engineer</p>
     </section>
 
     <!-- THE BOARD -->
     <section class="switch grid" aria-labelledby="board-title">
-      <h2 id="board-title">Projects, by the tools they connect</h2>
+      <h2 id="board-title">Projects</h2>
       <div class="board-wrap">
         <svg id="board" role="group" aria-labelledby="board-title" aria-describedby="board-hint"></svg>
-        <p class="board-hint no-print" id="board-hint">Each cord is a project. Hover or tab to one, then use the arrow keys.</p>
+        <p class="board-hint no-print" id="board-hint">Each line is a project. Hover over one, or tab to it, to see it.</p>
       </div>
       <div class="aside">
         <div class="readout" id="readout">
@@ -59,16 +60,16 @@
           <a class="r-more" id="r-more" href="#work"></a>
         </div>
         <ol class="index" id="index" aria-label="Projects">
-          <li><a href="work/escalation-detector.html"><span class="n">01</span><span>AI escalation detector</span></a></li>
-          <li><a href="work/website-migrations.html"><span class="n">02</span><span>Website migrations and builds</span></a></li>
-          <li><a href="work/chrome-side-panel.html"><span class="n">03</span><span>Staff Chrome side panel</span></a></li>
-          <li><a href="work/intercom-integrations.html"><span class="n">04</span><span>Intercom integration suite</span></a></li>
-          <li><a href="work/email-routing.html"><span class="n">05</span><span>Email routing cleanup</span></a></li>
-          <li><a href="work/automating-my-job.html"><span class="n">06</span><span>Automating my own job</span></a></li>
-          <li><a href="work/claude-sync.html"><span class="n">07</span><span>claude-sync</span></a></li>
-          <li><a href="work/video-downloader.html"><span class="n">08</span><span>Video Downloader v2</span></a></li>
-          <li><a href="#p-09"><span class="n">09</span><span>AI document filing pipeline</span></a></li>
-          <li><a href="work/booking-app.html"><span class="n">10</span><span>Intercom + Calendly booking app</span></a></li>
+          <li><a href="work/escalation-detector.html"><span class="n">01</span><span>AI support alert system</span></a></li>
+          <li><a href="work/website-migrations.html"><span class="n">02</span><span>Website moves and builds</span></a></li>
+          <li><a href="work/chrome-side-panel.html"><span class="n">03</span><span>Staff Chrome extension</span></a></li>
+          <li><a href="work/intercom-integrations.html"><span class="n">04</span><span>Support inbox add-ons</span></a></li>
+          <li><a href="work/email-routing.html"><span class="n">05</span><span>Support email clean-up</span></a></li>
+          <li><a href="work/automating-my-job.html"><span class="n">06</span><span>Automating my own admin</span></a></li>
+          <li><a href="work/claude-sync.html"><span class="n">07</span><span>Settings sync for AI coding tools</span></a></li>
+          <li><a href="work/video-downloader.html"><span class="n">08</span><span>Video downloader for Chrome</span></a></li>
+          <li><a href="#p-09"><span class="n">09</span><span>AI document filing</span></a></li>
+          <li><a href="work/booking-app.html"><span class="n">10</span><span>Booking app inside support chat</span></a></li>
         </ol>
       </div>
     </section>
@@ -80,18 +81,18 @@
       <article class="work grid" id="w-01">
         <figure class="pic">
           <div class="mat"><div class="crop"><img src="assets/img/escalation-system.png" alt="The first four steps of version 1: new Intercom conversation, format the body, AI analysis, filter" width="855" height="954" loading="lazy"></div></div>
-          <figcaption class="cap">Version 1. The first 4 of its 12 steps.</figcaption>
+          <figcaption class="cap">The first version, built in Zapier. The first 4 of its 12 steps.</figcaption>
         </figure>
         <div class="txt">
           <p class="meta"><span class="n">01</span>IT services · Intercom → Asana, Google Chat</p>
-          <h3><a href="work/escalation-detector.html">AI escalation detector</a></h3>
-          <p class="dek">It checks incoming support conversations for escalations, sorts them into six kinds, and flags them to Asana and Google Chat.</p>
-          <p>It started as two Zaps in October 2025. I rebuilt it as a Python service on Google Cloud Run. It ran in shadow mode before it went live, and an eval harness and a prompt playground mean a prompt change gets tested before it ships. Prompt v19 dropped 10 of 10 false positives in eval.</p>
+          <h3><a href="work/escalation-detector.html">AI support alert system</a></h3>
+          <p class="dek">It watches incoming support chats and alerts the right team to cancellations, refunds, complaints and legal threats.</p>
+          <p>I first built it in Zapier in October 2025, then rebuilt it as a Python app on Google Cloud. Before going live it ran quietly beside the old version without sending alerts. Every change to the AI's instructions is tested against real past cases before it ships.</p>
           <div class="figs">
             <div class="fig"><b>25 Jun 2026</b><span>live since</span></div>
-            <div class="fig"><b>~62</b><span>AI verdicts a week</span></div>
+            <div class="fig"><b>91%</b><span>correct on real past cases, latest test</span></div>
             <div class="fig"><b>988</b><span>automated tests</span></div>
-            <div class="fig"><b>A few dollars</b><span>a month in model costs</span></div>
+            <div class="fig"><b>~$2</b><span>a month to run the AI</span></div>
           </div>
           <p class="go"><a href="work/escalation-detector.html">Read the write-up →</a></p>
         </div>
@@ -100,19 +101,19 @@
       <article class="work grid" id="w-02">
         <div class="txt">
           <p class="meta"><span class="n">02</span>IT services · WordPress → Cloudways, Cloudflare</p>
-          <h3><a href="work/website-migrations.html">Website migrations and builds</a></h3>
-          <p class="dek">I did hands-on WordPress migration and cutover work on the company's Cloudways hosting, and built two new sites where there was nothing to move.</p>
-          <p>Two moves went live, both with colleagues helping. Two clinic sites reached staging, with much of the server work in Codex sessions I directed, then the client withdrew. I wrote down how I do a cutover and turned it into a migration skill for the team. Its PR is still open.</p>
+          <h3><a href="work/website-migrations.html">Website moves and builds</a></h3>
+          <p class="dek">I took 4 business websites live on new WordPress hosting, from a move off old hosting to a new site built from a client's existing web pages.</p>
+          <p>Where it applied, I followed the same plan: back up the website address (DNS) settings, test on a private copy, get the client's sign-off, then go live. Two more clinic sites were moved to test copies before the client stopped the project. I then built a reusable AI tool, tested on 5 of my past jobs, to help with future moves.</p>
           <p class="go"><a href="work/website-migrations.html">Read the write-up →</a></p>
         </div>
         <div class="side">
-          <div class="ratio"><b>2 / 12</b><span>DNS records changed at one cutover. Mail was left alone.</span></div>
-          <div class="recs" role="img" aria-label="12 DNS records. 2 were changed at the cutover, 10 were left alone.">
+          <div class="ratio"><b>2 / 12</b><span>website address (DNS) records changed at one go-live. Email was left alone.</span></div>
+          <div class="recs" role="img" aria-label="12 DNS records. 2 were changed at go-live, 10 were left alone.">
             <i class="ch"></i><i class="ch"></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
           </div>
           <div class="figs">
-            <div class="fig"><b>48,050</b><span>files, about 3.9 GB, restored by hand</span></div>
-            <div class="fig"><b>156</b><span>tests in a migration skill, PR still open</span></div>
+            <div class="fig"><b>48,050</b><span>files, about 3.9 GB, restored onto a test copy of a clinic site</span></div>
+            <div class="fig"><b>156</b><span>automated tests in the migration tool</span></div>
           </div>
         </div>
       </article>
@@ -125,18 +126,17 @@
             <div>Asana card<span class="timer"><svg width="44" height="20" viewBox="0 0 44 20"><rect x=".5" y=".5" width="19" height="19" fill="none" stroke="#15181A"/><path d="M7 5.5v9l7-4.5z" fill="#15181A"/><rect x="24.5" y=".5" width="19" height="19" fill="none" stroke="#15181A"/><rect x="30" y="6" width="8" height="8" fill="#15181A"/></svg></span></div>
             <div>Intercom tickets</div>
           </div>
-          <figcaption class="cap">The four parts of the panel, sketched.</figcaption>
+          <figcaption class="cap">The four parts of the extension, sketched.</figcaption>
         </figure>
         <div class="txt">
           <p class="meta"><span class="n">03</span>IT services · Chrome → Intercom, Asana, Claude Code</p>
-          <h3><a href="work/chrome-side-panel.html">Staff Chrome side panel</a></h3>
-          <p class="dek">Calendar, customer lookup, an Asana card with a play/stop timer, and Intercom tickets, in one panel.</p>
-          <p>Then I added a Claude Code auto-timer. Hooks track which Asana task you are on and drive the real Asana timer.</p>
-          <p>It was rolled out to all staff.</p>
+          <h3><a href="work/chrome-side-panel.html">Staff Chrome extension</a></h3>
+          <p class="dek">Calendar, customer lookup, support tickets and an Asana timer in one side panel, used by all staff.</p>
+          <p>I also built a link to Claude Code, an AI coding assistant, so time spent coding with it logs itself against the right Asana task. It is on for the whole team.</p>
           <p class="go"><a href="work/chrome-side-panel.html">Read the write-up →</a></p>
         </div>
         <div class="side">
-          <div class="ruler" role="img" aria-label="Releases from v0.3.1 to v0.3.56 while I owned it">
+          <div class="ruler" role="img" aria-label="55 releases, v0.3.1 to v0.3.56, in about a month">
             <svg viewBox="0 0 300 70" id="ruler" aria-hidden="true"></svg>
           </div>
           <div class="big">218/218</div>
@@ -147,12 +147,12 @@
       <article class="work grid" id="w-04">
         <div class="txt">
           <p class="meta"><span class="n">04</span>IT services · Intercom → WHMCS, Asana</p>
-          <h3><a href="work/intercom-integrations.html">Intercom integration suite</a></h3>
-          <p class="dek">A billing sidebar (WHMCS) and an Asana sidebar inside Intercom, plus a service that adds each contact's email domain.</p>
-          <p>The support team used to switch tabs to check billing or find the right task. With the sidebars, it sits next to the conversation.</p>
+          <h3><a href="work/intercom-integrations.html">Support inbox add-ons</a></h3>
+          <p class="dek">Two add-ons that show each customer's billing and projects beside the support chat, plus a service that tags every contact with their company.</p>
+          <p>The support team used to switch tabs to check a customer's billing or find their project. Now it sits next to the conversation.</p>
           <div class="figs">
-            <div class="fig"><b>10</b><span>people on the support team, no tab-switching</span></div>
-            <div class="fig"><b>Near zero</b><span>running cost on Cloud Run, which scales to zero</span></div>
+            <div class="fig"><b>10</b><span>people on the support team, no more tab-switching</span></div>
+            <div class="fig"><b>Near zero</b><span>running cost</span></div>
           </div>
           <p class="go"><a href="work/intercom-integrations.html">Read the write-up →</a></p>
         </div>
@@ -162,7 +162,7 @@
             <p class="cap" style="margin:0">The billing sidebar, outlined in red, next to a conversation. Customer details blurred.</p>
             <figure style="margin:0">
               <div class="dark-crop"><img src="assets/img/domain-attribute.png" alt="Intercom contact panel with the Domain attribute" width="877" height="950" loading="lazy"></div>
-              <figcaption class="cap">The Domain attribute on a contact.</figcaption>
+              <figcaption class="cap">The company domain tag on a contact.</figcaption>
             </figure>
           </div>
         </div>
@@ -170,19 +170,19 @@
 
       <article class="work grid" id="w-05">
         <div class="chart">
-          <div class="ratio"><b>591 / 634</b><span>alerts had been cleared by hand</span></div>
-          <div class="bars" role="img" aria-label="Emails reaching people in the same sample: 99 before, 37 after">
-            <h4 aria-hidden="true">Emails reaching people, same sample</h4>
+          <div class="ratio"><b>591 / 634</b><span>alerts had just been closed</span></div>
+          <div class="bars" role="img" aria-label="Emails reaching people in the same 4-day test: 99 before, 37 after">
+            <h4 aria-hidden="true">Emails reaching people, same 4-day test</h4>
             <div class="bar-row" aria-hidden="true"><span>Before</span><div class="bar"><i style="width:100%"></i></div><span class="v">99</span></div>
             <div class="bar-row" aria-hidden="true"><span>After</span><div class="bar"><i style="width:37.4%"></i></div><span class="v">37</span></div>
           </div>
         </div>
         <div class="txt">
           <p class="meta"><span class="n">05</span>IT services · Email → Intercom</p>
-          <h3><a href="work/email-routing.html">Email routing cleanup</a></h3>
-          <p class="dek">Automated alerts were landing on people, and almost all of them were being cleared by hand.</p>
-          <p>I simulated the rules against real traffic first. One rule would have spam-tagged 51 real emails, so I rejected it and shipped narrow ones instead.</p>
-          <p class="figline"><b>14/14</b> alerts routed right after go-live.</p>
+          <h3><a href="work/email-routing.html">Support email clean-up</a></h3>
+          <p class="dek">Automated alerts were landing on people, and almost all of them were just being closed.</p>
+          <p>I tested new rules on 4 days of real email before changing anything. One rule would have sent 51 real emails to spam, so I dropped it and used narrower ones.</p>
+          <p class="figline"><b>14/14</b> alerts went to the right place right after go-live.</p>
           <p class="go"><a href="work/email-routing.html">Read the write-up →</a></p>
         </div>
       </article>
@@ -190,19 +190,19 @@
       <article class="work grid" id="w-06">
         <div class="txt">
           <p class="meta"><span class="n">06</span>IT services · Claude Code → Asana</p>
-          <h3><a href="work/automating-my-job.html">Automating my own job</a></h3>
-          <p class="dek">Claude Code skills that did the routine parts of my week.</p>
+          <h3><a href="work/automating-my-job.html">Automating my own admin</a></h3>
+          <p class="dek">Small AI routines, built with Claude Code, that do the repetitive parts of my week.</p>
           <ol class="steps">
-            <li>Morning sprint check</li>
-            <li>Session wrap-up</li>
-            <li>Daily time log, built from session transcripts</li>
-            <li>Friday status post</li>
+            <li>Morning task review</li>
+            <li>End-of-session wrap-up</li>
+            <li>Daily timesheet, built from my work sessions</li>
+            <li>Friday status report</li>
             <li>Quarterly goal update</li>
           </ol>
           <p class="go"><a href="work/automating-my-job.html">Read the write-up →</a></p>
         </div>
         <div class="side">
-          <p class="rules"><span>Read-only by default.</span><span>Drafts only.</span><span>Read back every write.</span></p>
+          <p class="rules"><span>Most only read until I say go.</span><span>Scheduled ones make one small change.</span><span>Every change is checked after.</span></p>
           <div class="fig"><b>6,133 minutes</b><span>logged to Asana automatically, in 77 entries, Oct to Nov 2026</span></div>
         </div>
       </article>
@@ -211,25 +211,25 @@
       <table class="tbl">
         <thead><tr><th scope="col">No.</th><th scope="col">Project</th><th scope="col">For</th><th scope="col">What it does</th><th scope="col" style="text-align:right">Figure</th></tr></thead>
         <tbody>
-          <tr id="p-07"><td class="n">07</td><td class="name"><a href="work/claude-sync.html">claude-sync</a></td><td class="kind">Personal</td><td>VS Code extension. Syncs Claude Code sessions, skills and settings across devices through each user's own Google Drive. TypeScript.</td><td class="f">v2.5.4 · 47 tests</td></tr>
-          <tr id="p-08"><td class="n">08</td><td class="name"><a href="work/video-downloader.html">Video Downloader v2</a></td><td class="kind">Personal</td><td>Chrome extension. Saves HLS/DASH streams as real MP4s with its own demuxer and muxer.</td><td class="f">~5.6k lines of JS</td></tr>
-          <tr id="p-09"><td class="n">09</td><td class="name">AI document filing pipeline</td><td class="kind">Client</td><td>Took over an existing document-AI project for a client and rebuilt it: batch processing for long PDFs, an Apps Script web app and Gemini extraction that names and files each document.</td><td class="f">2025 to 2026</td></tr>
-          <tr id="p-10"><td class="n">10</td><td class="name"><a href="work/booking-app.html">Intercom + Calendly booking app</a></td><td class="kind">IT services</td><td>Customers book a support session inside the chat, with live Calendly times. A web page covers email. Near-sole author, 38 of 39 commits.</td><td class="f">Live Jul 2026</td></tr>
-          <tr id="p-11"><td class="n">11</td><td class="name"><a href="work/team-time-report.html">Team active-time report</a></td><td class="kind">IT services</td><td>Each teammate's real working time per day, rebuilt from Intercom ticket events. I built version 1.1: overlaps counted once, overnight sessions capped, and an inbox and pod filter. Next.js, Prisma.</td><td class="f">82/82 tests</td></tr>
-          <tr id="p-12"><td class="n">12</td><td class="name">Billing platform upkeep</td><td class="kind">IT services</td><td>Two billing-platform upgrades, with staging and backups. Moved the customer billing portal to a new domain and updated about 10 email templates. 2024 to 2026.</td><td class="f">2 upgrades</td></tr>
-          <tr id="p-13"><td class="n">13</td><td class="name">Phone system move</td><td class="kind">IT services</td><td>Took over mid-project, moving support phone numbers to Intercom and Twilio. 8 numbers are on an approved regulatory bundle, and more ports are in progress. 2026.</td><td class="f">4 numbers ported</td></tr>
-          <tr id="p-14"><td class="n">14</td><td class="name">Stripe invoice lookup</td><td class="kind">IT services</td><td>An invoice lookup in Stripe for the support AI agent.</td><td class="f">Live Nov 2026</td></tr>
-          <tr id="p-15"><td class="n">15</td><td class="name">Client automation suite</td><td class="kind">Client</td><td>For a manufacturing client: a weekly meeting notes workflow (v1 to v3, with a user manual), plus stock-level, risk, licence and date alerts. The risk alert flow has 22 steps and 5 branches.</td><td class="f">From Aug 2024</td></tr>
-          <tr id="p-16"><td class="n">16</td><td class="name">Crew tracker system</td><td class="kind">Client</td><td>Apps Script system for an aviation client. A master tracker syncs out to individual trackers, with a development tracker and a dashboard.</td><td class="f">2025 to 2026</td></tr>
+          <tr id="p-07"><td class="n">07</td><td class="name"><a href="work/claude-sync.html">Settings sync for AI coding tools</a></td><td class="kind">Personal</td><td>A VS Code extension that keeps a team's AI coding setup (Claude Code sessions, skills and settings) the same on every computer, through each person's own Google Drive. TypeScript.</td><td class="f">47 tests</td></tr>
+          <tr id="p-08"><td class="n">08</td><td class="name"><a href="work/video-downloader.html">Video downloader for Chrome</a></td><td class="kind">Personal</td><td>Saves streaming video as normal MP4 files, using video-processing code I wrote from scratch. JavaScript.</td><td class="f">~5,600 lines</td></tr>
+          <tr id="p-09"><td class="n">09</td><td class="name">AI document filing</td><td class="kind">Client</td><td>Rebuilt a client's document filing: AI reads each bank statement or invoice, works out who and what it is, then names and files it. Handles long PDFs in batches. Gemini, Apps Script.</td><td class="f">2025 to 2026</td></tr>
+          <tr id="p-10"><td class="n">10</td><td class="name"><a href="work/booking-app.html">Booking app inside support chat</a></td><td class="kind">IT services</td><td>Customers book a support session right inside the chat, with live Calendly times. A web page covers email. Node.js, Intercom, Calendly.</td><td class="f">Live Jul 2026</td></tr>
+          <tr id="p-11"><td class="n">11</td><td class="name"><a href="work/team-time-report.html">Team working-hours report</a></td><td class="kind">IT services</td><td>Shows each teammate's real working time per day, rebuilt from support ticket activity. Overlapping tickets count once, forgotten overnight sessions are capped, and teams can be filtered. Next.js, Prisma.</td><td class="f">82/82 tests</td></tr>
+          <tr id="p-12"><td class="n">12</td><td class="name">Billing platform upkeep</td><td class="kind">IT services</td><td>Two upgrades of the billing platform, the latest tested on a private copy with full backups first. Moved the customer billing portal to a new web address and updated about 10 email templates. WHMCS.</td><td class="f">2 upgrades</td></tr>
+          <tr id="p-13"><td class="n">13</td><td class="name">Phone system move</td><td class="kind">IT services</td><td>Moved 4 company phone numbers to a new cloud phone system and got the paperwork approved for 8 numbers. More are in progress. Intercom, Twilio.</td><td class="f">4 numbers moved</td></tr>
+          <tr id="p-14"><td class="n">14</td><td class="name">Invoice lookup for the AI support agent</td><td class="kind">IT services</td><td>Lets the company's AI support agent look up a customer's invoices on its own. Intercom, Stripe.</td><td class="f">Live Jun 2026</td></tr>
+          <tr id="p-15"><td class="n">15</td><td class="name">Client automation suite</td><td class="kind">Client</td><td>For a manufacturing client: a weekly meeting-notes workflow with a user manual, plus alerts for stock levels, risks, licences and key dates. Zapier, Slack, Apps Script.</td><td class="f">From Aug 2024</td></tr>
+          <tr id="p-16"><td class="n">16</td><td class="name">Crew tracker system</td><td class="kind">Client</td><td>For an aviation client: one master tracker that keeps every crew member's own tracker up to date, plus a development tracker and a dashboard. Apps Script.</td><td class="f">2025 to 2026</td></tr>
         </tbody>
       </table>
 
       <div class="smalls-wrap">
         <h3 class="more-head">Smaller projects</h3>
         <ul class="smalls">
-          <li>Fin AI training sync<span class="n">500+ articles, synced weekly</span></li>
-          <li>Google Workspace audit report generator</li>
-          <li>Loom archive<span class="n">166 videos, 8.49 hours</span></li>
+          <li>Help articles for the AI support agent<span class="n">500+ articles, synced weekly</span></li>
+          <li>One-click Google Workspace audit reports</li>
+          <li>Video library backup<span class="n">166 videos, 8.49 hours</span></li>
         </ul>
       </div>
     </section>
@@ -243,34 +243,34 @@
         </figure>
         <div class="bio">
           <p>I live in General Santos City in the Philippines. I spent 2 years and 4 months working remotely for an IT services company.</p>
-          <p>I started there with no-code automations. By the end I was building production cloud services, AI classifiers with eval harnesses, browser extensions and AI-agent tooling.</p>
+          <p>I started there with no-code automations. By the end I was building cloud apps, AI tools, browser extensions and websites.</p>
         </div>
         <div class="how">
           <h3>How I work</h3>
           <ol>
-            <li>Read-only until someone says go.</li>
-            <li>Shadow mode before live.</li>
-            <li>Check facts against the real system before I claim them.</li>
-            <li>Write a spec first. Document everything.</li>
+            <li>Nothing changes until someone says go.</li>
+            <li>New versions run quietly beside the old one first.</li>
+            <li>Check the real system before I report a result.</li>
+            <li>Plan it in writing, then document it.</li>
           </ol>
         </div>
         <ol class="arc" aria-label="Timeline">
           <li><span class="n">2023</span>freeCodeCamp Responsive Web Design certificate</li>
           <li><span class="n">2024</span>BSc Computer Science, Notre Dame University. First React apps.</li>
           <li><span class="n">2024</span>Joined an IT services company. Zapier and Apps Script automations.</li>
-          <li><span class="n">2025</span>First WordPress hosting migration, billing-platform upgrades, helpdesk move to Intercom.</li>
+          <li><span class="n">2025</span>First WordPress hosting migration, a billing-platform upgrade, and rebuilding team tools for the move to Intercom.</li>
           <li><span class="n">2025</span>Freelance, Oct to Dec: automations for a Hawaii wellness startup.</li>
-          <li><span class="n">2026</span>Cloud Run services, AI classifiers with evals, extensions, agent tooling.</li>
+          <li><span class="n">2026</span>Cloud apps, AI tools, browser extensions and AI coding tools.</li>
         </ol>
         <div class="stack">
-          <p><b>Languages.</b> Python, JavaScript/Node, TypeScript, PHP, Apps Script.</p>
-          <p><b>Google Cloud.</b> Cloud Run, Firestore, Vertex AI, Pub/Sub.</p>
-          <p><b>Automation.</b> Zapier, Make, n8n.</p>
-          <p><b>Systems.</b> Intercom, Asana, WHMCS, Stripe, Google Workspace.</p>
-          <p><b>Web hosting.</b> WordPress, PHP, WP-CLI, Cloudways, Cloudflare (DNS, Access, Pages).</p>
-          <p><b>Extensions.</b> Chrome MV3 and VS Code.</p>
-          <p><b>AI.</b> LLM evals and prompt design. Claude Code skills, hooks, MCP.</p>
-          <p><b>Testing.</b> Playwright, pytest, Jest.</p>
+          <p><b>Languages.</b> Python, JavaScript, TypeScript, PHP.</p>
+          <p><b>Full stack.</b> Node.js, FastAPI, React, Next.js, PostgreSQL.</p>
+          <p><b>AI.</b> Claude Code, Codex, Gemini, OpenAI, testing AI on real cases.</p>
+          <p><b>Cloud.</b> Google Cloud, Firestore, Docker, CI/CD.</p>
+          <p><b>Websites.</b> WordPress, Cloudways, Cloudflare.</p>
+          <p><b>Automation.</b> Zapier, Make, n8n, APIs, webhooks.</p>
+          <p><b>Tools.</b> Intercom, Asana, Stripe, Xero, WHMCS.</p>
+          <p><b>Testing.</b> Playwright, pytest, Jest. Chrome and VS Code extensions.</p>
         </div>
       </div>
     </section>
@@ -278,7 +278,7 @@
     <!-- CONTACT -->
     <section class="contact" id="contact">
       <div class="inner grid">
-        <h2>Is there something your team does by hand every day? Tell me what it is.</h2>
+        <h2>Get in touch.</h2>
         <div class="links">
           <a href="mailto:rolandbonhuang@gmail.com">Email<span class="n">rolandbonhuang@gmail.com</span></a>
           <a href="https://github.com/Shimotakatote" rel="me">GitHub<span class="n">Shimotakatote</span></a>
