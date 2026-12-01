@@ -4,14 +4,14 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>AI support alert system · Roland Huang</title>
-<meta name="description" content="An AI system I built that reads support chats and alerts the right team to cancellations, refunds, complaints and legal threats. It started as a Zapier automation and became a tested cloud app.">
+<meta name="description" content="An AI system I built that reads support chats and phone calls and alerts the right team to cancellations, refunds, complaints, legal threats and urgent outages. I built it first in Zapier, then moved it to a tested Python app on Google Cloud.">
 <meta name="author" content="Roland Huang">
 <meta name="theme-color" content="#FBFBFA" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#111113" media="(prefers-color-scheme: dark)">
 <meta name="color-scheme" content="light dark">
 <meta property="og:type" content="article">
 <meta property="og:title" content="AI support alert system · Roland Huang">
-<meta property="og:description" content="An AI system that reads support chats, sorts urgent ones into six kinds and alerts the team.">
+<meta property="og:description" content="An AI system that reads support chats and phone calls, raises escalations in Asana and alerts the team. Built in Zapier, then moved to Google Cloud.">
 <meta property="og:site_name" content="Roland Huang">
 <meta property="og:locale" content="en_US">
 <meta name="twitter:card" content="summary">
@@ -43,20 +43,19 @@
       <p class="wu-back"><a href="../index.html#work">All work</a></p>
       <p class="wu-meta"><span class="wu-label">IT services</span> · Intercom → Asana, Google Chat</p>
       <h1 class="wu-title">AI support alert system</h1>
-      <p class="wu-dek">It reads incoming support chats and alerts the team when a customer wants to cancel, get a refund, complain or take legal action. It sorts these into six kinds: cancellation, refund, downgrade, complaint, legal threat and other.</p>
+      <p class="wu-dek">It reads every incoming support chat and phone call and alerts the team when a customer wants to cancel, get a refund, complain or take legal action, or when a customer cannot work because something is down. I built it first in Zapier, then moved it to a Python app on Google Cloud, where it has run since June 2026.</p>
     </header>
 
     <div class="wu-body grid">
       <aside class="wu-side" aria-label="Project facts">
         <dl class="wu-facts">
-          <div><dt>Stack</dt><dd>Python, Google Cloud Run, Firestore, Vertex AI (Gemini), pytest. First built in Zapier in Oct 2025.</dd></div>
+          <div><dt>Stack</dt><dd>Now: Python, Google Cloud Run, Firestore, Vertex AI (Gemini), pytest. First version: Zapier (Oct 2025).</dd></div>
           <div><dt>Role</dt><dd>Built</dd></div>
-          <div><dt>Status</dt><dd>Live since 25 Jun 2026</dd></div>
+          <div><dt>Status</dt><dd>Live on Google Cloud since 25 Jun 2026. Zapier fully retired Aug 2026. Still in active development.</dd></div>
           <div><dt>Numbers</dt><dd>
             <ul class="wu-nums">
-              <li><b>988</b> automated tests</li>
-              <li><b>~$2</b> a month in AI costs</li>
-              <li><b>29 of 32</b> correct in the latest test (about 91%)</li>
+              <li><b>850+</b> automated tests</li>
+              <li><b>29 of 32</b> correct in a recent test (about 91%)</li>
             </ul>
           </dd></div>
         </dl>
@@ -80,8 +79,8 @@
         </figure>
 
         <section class="wu-sec">
-          <h2>What I built</h2>
-          <p>I wanted every change to the AI's instructions tested against real past chats before it went live. So I wrote a spec in May 2026 and rebuilt the system as a Python app on Google Cloud Run. It ran quietly beside the old version, without sending alerts, before it went live on 25 June 2026.</p>
+          <h2>Moving it to Google Cloud</h2>
+          <p>The Zapier version worked, but I could not test a change to the AI's instructions against real past chats before it went live. So I wrote a spec in May 2026 and rebuilt the system as a Python app on Google Cloud Run. It ran quietly beside the Zapier version, without sending alerts, before it went live on 25 June 2026. In August 2026 I replaced the last Zapier step, the intake of emailed alerts, with a direct Gmail feed, and switched Zapier off.</p>
           <p>Most of the work went into the tools around it, so it could be changed safely:</p>
           <ul>
             <li>A test set of real past cases, each marked with the right answer. Every new version of the instructions is scored against it.</li>
@@ -94,12 +93,24 @@
         </section>
 
         <section class="wu-sec">
+          <h2>What it does now</h2>
+          <p>Since October 2026 it has grown from a chat checker into the team's early-warning system:</p>
+          <ul>
+            <li><b>Urgent outages.</b> When a customer cannot work, for example their email is down or data is lost, or a key account complains, it marks the task as top priority and alerts the responders straight away. If nobody answers within an hour, it alerts them again. A separate AI check judges each outage, so people are not paged for routine lockouts.</li>
+            <li><b>Phone calls.</b> It reads the summary of each support call, not just the chats.</li>
+            <li><b>Special cases.</b> A customer going into administration or liquidation, or selling their business, follows its own set procedure.</li>
+            <li><b>One task per customer.</b> Several chats or calls from the same customer join one Asana task and one Chat thread, instead of piling up as duplicates.</li>
+            <li><b>Learning from the team.</b> When staff mark an alert as wrong, that case becomes a new test. A fix goes live only after it passes that test and the existing test sets.</li>
+          </ul>
+        </section>
+
+        <section class="wu-sec">
           <h2>How it works</h2>
           <ol class="wu-steps">
-            <li><h3>Receive</h3><p>Intercom sends a message for each new chat and each customer reply. The app first checks the message really came from Intercom.</p></li>
-            <li><h3>Claim</h3><p>The app saves a record for the chat. A retry or a second event cannot create a second task. The record then follows the Asana task through its life.</p></li>
+            <li><h3>Receive</h3><p>Intercom sends a message for each new chat, customer reply and phone call summary. The app first checks the message really came from Intercom.</p></li>
+            <li><h3>Claim</h3><p>The app saves a record for the chat. A retry or a second event cannot create a second task. Chats from the same customer join the same record. The record then follows the Asana task through its life.</p></li>
             <li><h3>Classify</h3><p>The AI (Gemini) reads the chat with the current instructions and gives its verdict. An escalation gets one of six kinds: cancellation, refund, downgrade, complaint, legal threat or other. If the AI service is busy, the app waits and tries again.</p></li>
-            <li><h3>Alert</h3><p>An escalation creates an Asana task, mentions the person assigned and posts a card to Google Chat. Key accounts are flagged.</p></li>
+            <li><h3>Alert</h3><p>An escalation creates an Asana task, mentions the person assigned and posts a card to Google Chat. Key accounts are flagged. An urgent outage alerts the responders and starts a one-hour no-reply timer.</p></li>
             <li><h3>Test the next change</h3><p>New instructions go through the test set, the false-alarm check and the replay before they replace the live ones.</p></li>
           </ol>
         </section>
@@ -107,7 +118,7 @@
         <section class="wu-sec">
           <h2>What changed</h2>
           <p>On my test set, the rewritten instructions caught 10 of 10 false alarms instead of 7, and kept 10 of 12 real escalations instead of 9.</p>
-          <p>The automated tests grew from about 200 in June and July 2026 to 988. The system makes about 62 AI checks a week and costs about $2 a month. In the latest test run it got 29 of 32 cases right, about 91%.</p>
+          <p>The automated tests grew from about 200 in July 2026 to more than 850. In a recent test run it got 29 of 32 cases right, about 91%.</p>
           <p>The bigger change is how it gets improved. Each version of the instructions has a score, and a new one goes live only after it passes the checks.</p>
           <p class="wu-note">Test figures come from runs on real past chats with known answers, not from live traffic.</p>
         </section>
