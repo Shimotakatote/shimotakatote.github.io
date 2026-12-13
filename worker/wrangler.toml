@@ -1,0 +1,24 @@
+name = "ask-roland"
+main = "src/index.js"
+compatibility_date = "2026-12-01"
+workers_dev = true
+
+# Workers AI on the free plan: no API key, billed in "neurons" with a free
+# daily allocation. On the Free plan, going over stops answers; it never bills.
+[ai]
+binding = "AI"
+
+# Per-IP limit (10 questions a minute). If this block fails to deploy on your
+# plan, delete it: the Worker then falls back to its own in-memory counter.
+[[ratelimits]]
+name = "RATE_LIMITER"
+namespace_id = "1001"
+  [ratelimits.simple]
+  limit = 10
+  period = 60
+
+[vars]
+# Extra allowed origins, comma separated, for local testing only.
+EXTRA_ORIGINS = ""
+# Where the bot reads its facts. Empty = https://shimotakatote.github.io/about-me.md.
+KNOWLEDGE_URL = ""

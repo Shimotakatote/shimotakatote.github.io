@@ -1,0 +1,10 @@
+{
+  "name": "ask-roland-worker",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "node --test test/*.test.mjs",
+    "dev": "npx wrangler dev --var EXTRA_ORIGINS:http://localhost:8000",
+    "deploy": "npx wrangler deploy"
+  }
+}

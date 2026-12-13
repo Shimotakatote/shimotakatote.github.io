@@ -19,7 +19,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/css/site.css?v=20261127">
+<link rel="stylesheet" href="assets/css/site.css?v=20261213">
 <link rel="stylesheet" href="assets/demo/panel-demo.css?v=20261127">
 </head>
 <body>
@@ -38,6 +38,21 @@
       <a href="resume.html">Resume</a>
     </nav>
   </header>
+
+  <section class="ask" id="ask" aria-label="Ask about Roland" data-endpoint="https://ask-roland.shimotakatote.workers.dev" hidden>
+    <form>
+      <label class="sr" for="ask-q">Ask about Roland</label>
+      <input id="ask-q" maxlength="500" placeholder="Ask anything about my work, skills or background…" autocomplete="off">
+      <button type="submit">Ask</button>
+    </form>
+    <div class="ask-chips">
+      <button type="button">What does Roland do?</button>
+      <button type="button">What tools does he use?</button>
+      <button type="button">How do I contact him?</button>
+    </div>
+    <div class="ask-log" aria-live="polite"></div>
+    <p class="ask-fine">AI answers from Roland's own notes. They can be wrong, so check anything important with him.</p>
+  </section>
 
   <section id="work" aria-labelledby="h-work">
     <h2 id="h-work">Work</h2>
@@ -183,5 +198,6 @@
 </footer>
 
 <script src="assets/demo/panel-demo.js?v=20261127"></script>
+<script src="assets/js/chat.js?v=20261213"></script>
 </body>
 </html>

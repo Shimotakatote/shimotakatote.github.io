@@ -105,6 +105,25 @@ footer a{color:var(--ink-3)}
 .home-links{display:flex;gap:18px;font-weight:500}
 .home-links a{text-decoration:none;border-bottom:1px solid var(--rule)}
 .home-links a:hover{border-bottom-color:currentColor}
+/* "Ask about me" box under the header (assets/js/chat.js). Hidden until the script shows it. */
+.ask{margin:28px 0 0;padding:18px;background:#fff;border:1px solid var(--rule);border-radius:12px}
+.ask[hidden]{display:none}
+.ask form{display:flex;gap:8px}
+.ask input{flex:1;min-width:0;height:46px;padding:0 14px;border:1px solid var(--rule);border-radius:10px;font:16px var(--sans);color:var(--ink);background:var(--paper)}
+.ask input:focus-visible{outline:2px solid var(--signal);outline-offset:2px}
+.ask button{font-family:var(--sans);cursor:pointer}
+.ask button[type=submit]{height:46px;padding:0 18px;border:0;border-radius:10px;background:var(--ink);color:var(--paper);font-size:15px;font-weight:500}
+.ask button[type=submit]:disabled{opacity:.55;cursor:default}
+.ask-chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.ask-chips button{min-height:36px;padding:6px 12px;border:1px solid var(--rule);border-radius:18px;background:transparent;color:var(--ink);font-size:14px}
+@media (hover: hover){.ask-chips button:hover{background:var(--hover)}}
+.ask-log{display:flex;flex-direction:column;gap:10px;margin-top:4px}
+.ask-q{margin-top:12px;font-weight:600;font-size:15px;overflow-wrap:anywhere}
+.ask-a{font-size:15.5px;line-height:1.6;color:var(--ink-2);white-space:pre-wrap;overflow-wrap:anywhere}
+.ask-thinking,.ask-note{color:var(--ink-3)}
+.ask-fine{margin:12px 0 0;font-size:var(--fs-xs);color:var(--ink-3)}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+@media (prefers-color-scheme: dark){.ask{background:var(--paper-2)}}
 .home h2{font-size:var(--fs-s);font-weight:600;color:var(--ink-3);margin:48px 0 6px}
 .row{display:grid;grid-template-columns:230px minmax(0,1fr) 96px;gap:20px;padding:16px 10px;margin:0 -10px;border-bottom:1px solid var(--rule);border-radius:6px}
 @media (hover: hover){.row:hover{background:var(--hover)}}
@@ -293,6 +312,7 @@ footer a{color:var(--ink-3)}
   .nav{gap:16px;flex-wrap:wrap}
   .home{padding:44px 20px 0}
   .home-foot-wrap{padding:0 20px 32px}
+  .ask{padding:14px}
   .row,.about{grid-template-columns:1fr;gap:6px}
   .row .yr{text-align:left}
   .also{columns:1}
