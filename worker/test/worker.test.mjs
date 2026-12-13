@@ -14,8 +14,10 @@ globalThis.caches = {
 };
 let fetchMode = 'ok';
 let fetchCalls = 0;
-globalThis.fetch = async () => {
+let lastFetchUrl = '';
+globalThis.fetch = async (url) => {
   fetchCalls++;
+  lastFetchUrl = String(url);
   if (fetchMode === 'fail') throw new Error('network down');
   return new Response(FACTS, { status: 200 });
 };
@@ -173,4 +175,14 @@ test('about-me.md is cached, and a stale copy is used when the site is down', as
 test('unknown path and wrong method', async () => {
   assert.equal((await worker.fetch(req(null, { method: 'GET', path: '/' }), makeEnv(), {})).status, 404);
   assert.equal((await worker.fetch(req(null, { method: 'GET' }), makeEnv(), {})).status, 405);
+});
+
+test('KNOWLEDGE_URL overrides where the facts come from', async () => {
+  const env = makeEnv();
+  await worker.fetch(req(ask('a')), env, {});
+  assert.equal(lastFetchUrl, CONFIG.knowledgeUrl);
+  store.clear();
+  env.KNOWLEDGE_URL = 'https://raw.githubusercontent.com/Shimotakatote/shimotakatote.github.io/chatbot/about-me.md';
+  await worker.fetch(req(ask('b')), env, {});
+  assert.equal(lastFetchUrl, env.KNOWLEDGE_URL);
 });

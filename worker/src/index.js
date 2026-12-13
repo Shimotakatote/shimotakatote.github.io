@@ -73,15 +73,17 @@ export function cleanMessages(raw) {
   return { messages: kept };
 }
 
-async function getKnowledge(ctx) {
+async function getKnowledge(env, ctx) {
+  // KNOWLEDGE_URL overrides the source, e.g. the branch copy while testing before merge.
+  const url = (env && env.KNOWLEDGE_URL) || CONFIG.knowledgeUrl;
   const cache = typeof caches !== 'undefined' ? caches.default : null;
-  const key = new Request(CONFIG.knowledgeUrl);
+  const key = new Request(url);
   try {
     if (cache) {
       const hit = await cache.match(key);
       if (hit) return (lastKnowledge = await hit.text());
     }
-    const res = await fetch(CONFIG.knowledgeUrl, { headers: { Accept: 'text/plain' } });
+    const res = await fetch(url, { headers: { Accept: 'text/plain' } });
     if (!res.ok) throw new Error('knowledge ' + res.status);
     const text = await res.text();
     lastKnowledge = text;
@@ -159,7 +161,7 @@ export default {
     const cleaned = cleanMessages(body && body.messages);
     if (cleaned.error) return json({ error: cleaned.error }, 400, origin);
 
-    const knowledge = await getKnowledge(ctx);
+    const knowledge = await getKnowledge(env, ctx);
     if (!knowledge) return json({ error: 'resting' }, 503, origin);
 
     const result = await askModel(env, [{ role: 'system', content: systemPrompt(knowledge) }, ...cleaned.messages]);
