@@ -7,7 +7,7 @@ export const CONFIG = {
   knowledgeUrl: 'https://shimotakatote.github.io/about-me.md',
   knowledgeTtl: 600, // seconds the about-me.md copy is cached
   // Both models are on the Workers Free plan (checked 2026-12-13).
-  models: ['@cf/meta/llama-3.1-8b-instruct-fp8-fast', '@cf/meta/llama-3.2-3b-instruct'],
+  models: ['@cf/mistralai/mistral-small-3.1-24b-instruct', '@cf/meta/llama-4-scout-17b-16e-instruct'],
   maxUserChars: 500,
   maxAssistantChars: 1500,
   maxTurns: 6,
